@@ -16,34 +16,14 @@
   <title>CÙ LAO XANH ONE · CLX ONE</title>
   <link rel="manifest" href="manifest.json">
   <style>
-    html, body { margin: 0; height: 100%; background: linear-gradient(135deg, #D7F3F2, #EAF8F7 40%, #F8EEE8); }
-    #boot {
-      min-height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #08333E;
-      font-family: Inter, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-      text-align: center;
-      padding: 24px;
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #031525 url("assets/assets/scenes/welcome_island.jpg") center top / cover no-repeat;
     }
   </style>
 </head>
 <body>
-  <div id="boot">
-    <div>
-      <img src="icons/Icon-192.png" alt="Nhơn Châu" width="88" height="88" style="border-radius:50%;">
-      <div style="margin-top:12px;font-weight:600;letter-spacing:.08em;">CLX ONE</div>
-      <div style="margin-top:8px;opacity:.9;">CÙ LAO XANH ONE</div>
-      <div style="margin-top:6px;opacity:.75;font-size:14px;">Một chạm – Kết nối toàn đảo</div>
-    </div>
-  </div>
-  <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var boot = document.getElementById('boot');
-      if (boot) boot.remove();
-    });
-  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
