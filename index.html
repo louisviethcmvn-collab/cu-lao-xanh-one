@@ -15,7 +15,32 @@
   <link rel="icon" type="image/png" href="favicon.png"/>
   <title>CÙ LAO XANH ONE · CLX ONE</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="preload" href="assets/assets/scenes/welcome_island.jpg" as="image">
+  <link rel="preload" href="assets/assets/icons/nhon_chau_logo.png" as="image">
+  <link rel="preload" href="assets/assets/fonts/Inter-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Inter-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
   <style>
+    @font-face {
+      font-family: Inter;
+      src: url("assets/assets/fonts/Inter-Regular.ttf") format("truetype");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("assets/assets/fonts/Inter-Medium.ttf") format("truetype");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: Inter;
+      src: url("assets/assets/fonts/Inter-SemiBold.ttf") format("truetype");
+      font-weight: 600;
+      font-style: normal;
+      font-display: swap;
+    }
     html, body {
       margin: 0;
       height: 100%;
@@ -25,9 +50,219 @@
       background-size: cover;
       background-repeat: no-repeat;
     }
+    #clx-welcome {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      overflow: hidden;
+      background: #001626;
+      color: #fff;
+      font-family: Inter, sans-serif;
+    }
+    html.clx-flutter-ready #clx-welcome {
+      display: none;
+    }
+    #clx-welcome .photo,
+    #clx-welcome .shade {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: min(62vh, max(280px, calc(100vw * 1040 / 852)));
+    }
+    #clx-welcome .photo {
+      object-fit: cover;
+      object-position: center top;
+    }
+    #clx-welcome .shade {
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 22, 38, 0.2) 0%,
+        rgba(0, 22, 38, 0) 42%,
+        rgba(0, 22, 38, 0.4) 82%,
+        #001626 100%
+      );
+    }
+    #clx-welcome .content {
+      position: relative;
+      z-index: 1;
+      box-sizing: border-box;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: calc(10px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(18px + env(safe-area-inset-bottom)) calc(22px + env(safe-area-inset-left));
+    }
+    #clx-welcome .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #clx-welcome .logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex: 0 0 auto;
+    }
+    #clx-welcome .brand {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #clx-welcome .lang {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      font: 600 14px Inter, sans-serif;
+      padding: 8px 4px;
+      cursor: pointer;
+    }
+    #clx-welcome .lang svg {
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 1.7;
+    }
+    #clx-welcome .spacer { flex: 1 1 auto; }
+    #clx-welcome .kicker {
+      margin: 0;
+      color: #2EC8C4;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+    }
+    #clx-welcome h1 {
+      margin: 10px 0 0;
+      font-size: 30px;
+      line-height: 1.12;
+      font-weight: 600;
+    }
+    #clx-welcome .lead {
+      margin: 12px 0 0;
+      color: #C5D0D6;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 400;
+    }
+    #clx-welcome .start {
+      margin-top: 22px;
+      height: 54px;
+      border: 0;
+      border-radius: 999px;
+      background: #0E8F8A;
+      color: #fff;
+      font: 600 16px Inter, sans-serif;
+      cursor: pointer;
+    }
+    #clx-welcome .note {
+      margin: 12px 0 0;
+      color: #9AABBA;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+    }
   </style>
+  <script>
+    (function () {
+      try {
+        var raw = localStorage.getItem('flutter.clx_one_state_v1');
+        if (!raw) return;
+        var state = JSON.parse(raw);
+        if (typeof state === 'string') state = JSON.parse(state);
+        if (state && state.lang === 'en') {
+          document.documentElement.classList.add('clx-lang-en');
+          document.documentElement.lang = 'en';
+        }
+      } catch (error) {}
+    })();
+  </script>
 </head>
 <body>
+  <div id="clx-welcome" aria-label="Chào mừng đến Nhơn Châu">
+    <img class="photo" src="assets/assets/scenes/welcome_island.jpg" alt="">
+    <div class="shade"></div>
+    <div class="content">
+      <div class="top">
+        <img class="logo" src="assets/assets/icons/nhon_chau_logo.png" alt="">
+        <div class="brand">CÙ LAO XANH ONE</div>
+        <button class="lang" type="button" id="clx-lang">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M3 12h18M12 3c2.6 2.8 3.9 5.8 3.9 9s-1.3 6.2-3.9 9c-2.6-2.8-3.9-5.8-3.9-9S9.4 5.8 12 3z"></path>
+          </svg>
+          <span id="clx-lang-label">EN</span>
+        </button>
+      </div>
+      <div class="spacer"></div>
+      <p class="kicker" id="clx-kicker">CHÀO MỪNG ĐẾN NHƠN CHÂU</p>
+      <h1>
+        <span id="clx-line1">Một chạm –</span><br>
+        <span id="clx-line2">Kết nối toàn đảo</span>
+      </h1>
+      <p class="lead" id="clx-lead">Khám phá Cù Lao Xanh, kết nối dịch vụ và trải nghiệm cuộc sống trên đảo.</p>
+      <button class="start" type="button" id="clx-start">Bắt đầu trải nghiệm  →</button>
+      <p class="note" id="clx-note">Tiếp tục với vai trò khách · Không cần tài khoản</p>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var copy = {
+        vi: {
+          lang: 'EN',
+          kicker: 'CHÀO MỪNG ĐẾN NHƠN CHÂU',
+          line1: 'Một chạm –',
+          line2: 'Kết nối toàn đảo',
+          lead: 'Khám phá Cù Lao Xanh, kết nối dịch vụ và trải nghiệm cuộc sống trên đảo.',
+          start: 'Bắt đầu trải nghiệm  →',
+          note: 'Tiếp tục với vai trò khách · Không cần tài khoản'
+        },
+        en: {
+          lang: 'VI',
+          kicker: 'WELCOME TO NHON CHAU',
+          line1: 'One tap –',
+          line2: 'Connect the whole island',
+          lead: 'Explore Cu Lao Xanh, connect with island services, and experience life on the island.',
+          start: 'Start exploring  →',
+          note: 'Continue as a guest · No account needed'
+        }
+      };
+      var lang = document.documentElement.classList.contains('clx-lang-en') ? 'en' : 'vi';
+      function apply(next) {
+        lang = next;
+        var text = copy[lang];
+        document.getElementById('clx-lang-label').textContent = text.lang;
+        document.getElementById('clx-kicker').textContent = text.kicker;
+        document.getElementById('clx-line1').textContent = text.line1;
+        document.getElementById('clx-line2').textContent = text.line2;
+        document.getElementById('clx-lead').textContent = text.lead;
+        document.getElementById('clx-start').textContent = text.start;
+        document.getElementById('clx-note').textContent = text.note;
+        document.documentElement.lang = lang;
+      }
+      apply(lang);
+      document.getElementById('clx-lang').addEventListener('click', function () {
+        apply(lang === 'vi' ? 'en' : 'vi');
+        try { localStorage.setItem('clx_pending_lang', lang); } catch (error) {}
+      });
+      document.getElementById('clx-start').addEventListener('click', function () {
+        try { localStorage.setItem('clx_pending_start', '1'); } catch (error) {}
+      });
+      window.addEventListener('flutter-first-frame', function () {
+        document.documentElement.classList.add('clx-flutter-ready');
+        var welcome = document.getElementById('clx-welcome');
+        if (welcome) welcome.remove();
+      });
+    })();
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
