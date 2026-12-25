@@ -7,6 +7,14 @@ const PDFDocument = require('pdfkit');
 const { forecast, declarationSeasons } = require('./forecast');
 const { buildStyledPdf, PROVINCES, VIETNAM } = require('./report-pdf');
 const {
+  findById,
+  passwordMatches: residentPasswordMatches,
+  setPassword: setResidentPassword,
+  publicCard,
+  parseHouseholdQr,
+  normalizeId,
+} = require('./residents');
+const {
   parsePeriod,
   periodQuery,
   isSample,
@@ -32,9 +40,11 @@ const ADMIN = path.join(ROOT, 'public', 'admin');
 const ROLE_MANAGE = 'manage';
 const ROLE_BIEN_PHONG = 'bien-phong';
 const ROLE_ADMIN = 'admin-vdti';
+const ROLE_RESIDENT = 'resident';
 const TOURIST = process.env.TOURIST_DIR || path.join(ROOT, '..', 'build', 'web');
 const MANAGE = path.join(ROOT, 'public', 'manage');
 const BIEN_PHONG = path.join(ROOT, 'public', 'bien-phong');
+const CU_DAN = path.join(ROOT, 'public', 'cu-dan');
 const FONT = path.join(ROOT, '..', 'assets', 'fonts', 'Inter-Regular.ttf');
 const FONT_SEMI = path.join(ROOT, '..', 'assets', 'fonts', 'Inter-SemiBold.ttf');
 const LOGO = path.join(ROOT, 'assets', 'nhon_chau_logo.png');
@@ -243,6 +253,41 @@ async function loginRole(req, res, { expected, cookieName, role }) {
   const token = crypto.randomBytes(24).toString('hex');
   sessions.set(token, { expires: Date.now() + 12 * 60 * 60 * 1000, role });
   return setSessionCookie(res, cookieName, token);
+}
+
+
+async function loginResident(req, res) {
+  const ip = `resident:${req.socket.remoteAddress || 'local'}`;
+  const fail = loginFails.get(ip) || { count: 0, until: 0 };
+  if (fail.until > Date.now()) return json(res, 429, { ok: false });
+  let body = {};
+  try {
+    body = JSON.parse((await readBody(req, 4096)).toString('utf8'));
+  } catch (_) {
+    return json(res, 400, { ok: false });
+  }
+  const resident = findById(body.id);
+  const given = String(body.password || '');
+  if (!resident || !residentPasswordMatches(resident.id, given)) {
+    fail.count += 1;
+    if (fail.count >= 12) fail.until = Date.now() + 10 * 60 * 1000;
+    loginFails.set(ip, fail);
+    return json(res, 401, { ok: false });
+  }
+  loginFails.delete(ip);
+  const token = crypto.randomBytes(24).toString('hex');
+  sessions.set(token, {
+    expires: Date.now() + 12 * 60 * 60 * 1000,
+    role: ROLE_RESIDENT,
+    residentId: normalizeId(resident.id),
+  });
+  return setSessionCookie(res, 'clx_cu_dan', token);
+}
+
+function residentSession(req) {
+  const session = readSession(req, 'clx_cu_dan');
+  if (!session || session.role !== ROLE_RESIDENT || !session.residentId) return null;
+  return session;
 }
 
 function stayDaysInclusive(arrival, departure) {
@@ -1509,6 +1554,7 @@ function contentType(file) {
   if (file.endsWith('.css')) return 'text/css; charset=utf-8';
   if (file.endsWith('.json')) return 'application/json';
   if (file.endsWith('.png')) return 'image/png';
+  if (file.endsWith('.webp')) return 'image/webp';
   if (file.endsWith('.jpg') || file.endsWith('.jpeg')) return 'image/jpeg';
   if (file.endsWith('.svg')) return 'image/svg+xml';
   if (file.endsWith('.wasm')) return 'application/wasm';
@@ -1582,6 +1628,66 @@ async function handle(req, res) {
   if (req.method === 'GET' && pathname === '/api/bien-phong/session') {
     const ok = Boolean(readSession(req, 'clx_bien_phong')?.role === ROLE_BIEN_PHONG);
     return json(res, ok ? 200 : 401, { ok, role: ok ? ROLE_BIEN_PHONG : null });
+  }
+
+
+  if (req.method === 'POST' && pathname === '/api/cu-dan/login') {
+    return loginResident(req, res);
+  }
+
+  if (req.method === 'POST' && pathname === '/api/cu-dan/logout') {
+    return clearSessionCookie(req, res, 'clx_cu_dan');
+  }
+
+  if (req.method === 'GET' && pathname === '/api/cu-dan/session') {
+    const session = residentSession(req);
+    return json(res, session ? 200 : 401, { ok: Boolean(session), role: session ? ROLE_RESIDENT : null });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/cu-dan/card') {
+    const session = residentSession(req);
+    if (!session) return json(res, 401, { ok: false, error: 'login-required' });
+    const card = publicCard(findById(session.residentId));
+    if (!card) return json(res, 401, { ok: false, error: 'login-required' });
+    return json(res, 200, { ok: true, card });
+  }
+
+  if (req.method === 'GET' && pathname === '/api/cu-dan/card-front.webp') {
+    const session = residentSession(req);
+    if (!session) return json(res, 401, { ok: false, error: 'login-required' });
+    const id = normalizeId(session.residentId);
+    if (!/^CLX\.111\.\d{3}$/.test(id)) return json(res, 404, { ok: false });
+    const file = path.join(CU_DAN, 'cards', `${id}.webp`);
+    if (!serveFile(res, file)) return json(res, 404, { ok: false });
+    return;
+  }
+
+  if (req.method === 'GET' && pathname === '/api/cu-dan/card-back.webp') {
+    const session = residentSession(req);
+    if (!session) return json(res, 401, { ok: false, error: 'login-required' });
+    if (!serveFile(res, path.join(CU_DAN, 'cards', 'mat-sau.webp'))) return json(res, 404, { ok: false });
+    return;
+  }
+
+  if (req.method === 'POST' && pathname === '/api/cu-dan/password') {
+    const session = residentSession(req);
+    if (!session) return json(res, 401, { ok: false, error: 'login-required' });
+    let body = {};
+    try {
+      body = JSON.parse((await readBody(req, 4096)).toString('utf8'));
+    } catch (_) {
+      return json(res, 400, { ok: false, error: 'invalid-json' });
+    }
+    const current = String(body.currentPassword || '');
+    const next = String(body.newPassword || '');
+    if (!residentPasswordMatches(session.residentId, current)) {
+      return json(res, 401, { ok: false, error: 'wrong-password' });
+    }
+    if (next.length < 6 || next.length > 64) {
+      return json(res, 400, { ok: false, error: 'bad-password' });
+    }
+    setResidentPassword(session.residentId, next);
+    return json(res, 200, { ok: true });
   }
 
   if (req.method === 'POST' && pathname === '/api/admin/login') {
@@ -1673,6 +1779,17 @@ async function handle(req, res) {
         body = JSON.parse((await readBody(req, 8192)).toString('utf8'));
       } catch (_) {
         return json(res, 400, { ok: false, stored: false, error: 'invalid-json' });
+      }
+      const householdId = parseHouseholdQr(body.qr);
+      if (householdId) {
+        const household = publicCard(findById(householdId));
+        if (!household) {
+          return json(res, 404, { ok: false, stored: false, error: 'household-not-found' });
+        }
+        if (pathname === '/api/bien-phong/check-in/lookup') {
+          return json(res, 200, { ok: true, stored: false, household });
+        }
+        return json(res, 409, { ok: false, stored: false, error: 'household-qr', household });
       }
       const matched = matchDeclarationQr(body.qr);
       if (matched.error === 'not-declaration') {
@@ -1988,6 +2105,18 @@ async function handle(req, res) {
       deleteDeclaration(id);
       return json(res, 200, { ok: true, deleted: true, id });
     }
+    return json(res, 404, { ok: false });
+  }
+
+
+  if (pathname === '/cu-dan' || pathname === '/cu-dan/') {
+    return serveFile(res, path.join(CU_DAN, 'index.html')) || json(res, 404, { ok: false });
+  }
+  if (pathname.startsWith('/cu-dan/')) {
+    const rel = pathname.slice('/cu-dan/'.length);
+    if (rel.startsWith('cards/')) return json(res, 404, { ok: false });
+    const file = safeFile(CU_DAN, rel);
+    if (serveFile(res, file)) return;
     return json(res, 404, { ok: false });
   }
 

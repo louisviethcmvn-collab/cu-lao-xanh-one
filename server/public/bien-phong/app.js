@@ -658,8 +658,30 @@ async function lookupCheckinQr(qr) {
     return;
   }
   const data = await response.json().catch(() => ({}));
+  if (response.ok && data.household) {
+    const household = data.household;
+    pendingQr = '';
+    showScanMode('');
+    checkinGuest.classList.remove('hidden');
+    checkinGuest.innerHTML = `
+      <div class="guest-line">
+        <div>
+          <h3>${household.fullName || ''}</h3>
+          <p>Thẻ chủ hộ · ${household.id || ''}</p>
+          <p>Ngày sinh: ${household.dateOfBirth || ''}</p>
+          <p>Giới tính: ${household.gender || ''}</p>
+          <p>Địa chỉ: ${household.village || ''}</p>
+        </div>
+      </div>
+      <p class="pending-note">Mã QR chủ hộ cố định. Không ghi giờ vào hay giờ ra, và không tính là tờ khai báo du khách.</p>`;
+    scanNext.classList.remove('hidden');
+    checkinStatus.textContent = `Đã nhận diện chủ hộ ${household.fullName || ''} (${household.id || ''}). Không ghi giờ vào hay giờ ra.`;
+    return;
+  }
   if (!response.ok || !data.guest) {
-    checkinStatus.textContent = data.error === 'not-declaration'
+    checkinStatus.textContent = data.error === 'household-not-found'
+      ? 'Không tìm thấy chủ hộ khớp với mã này. Không ghi giờ vào hay giờ ra.'
+      : data.error === 'not-declaration'
       ? 'Mã này không phải tờ khai báo CÙ LAO XANH ONE. Không ghi giờ vào hay giờ ra.'
       : 'Không tìm thấy khai báo khớp với mã này. Không ghi giờ vào hay giờ ra.';
     pendingQr = '';

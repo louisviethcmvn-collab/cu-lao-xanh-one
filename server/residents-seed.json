@@ -1,0 +1,4209 @@
+[
+ {
+  "id": "CLX.111.001",
+  "fullName": "DƯƠNG ĐÌNH CHIẾN",
+  "dateOfBirth": "09/10/1996",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.002",
+  "fullName": "DƯƠNG ĐÌNH LỘC",
+  "dateOfBirth": "10/03/1970",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.003",
+  "fullName": "DƯƠNG ĐÌNH TÂN",
+  "dateOfBirth": "14/02/1990",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.004",
+  "fullName": "DƯƠNG VĂN ĐỨC",
+  "dateOfBirth": "25/09/1977",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.005",
+  "fullName": "ĐẶNG VĂN NGHĨA",
+  "dateOfBirth": "06/10/1978",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.006",
+  "fullName": "ĐOÀN THỊ MƠ",
+  "dateOfBirth": "24/08/1951",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.007",
+  "fullName": "HỒ THANH THẮNG",
+  "dateOfBirth": "10/02/1986",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.008",
+  "fullName": "HỒ THỊ XUÂN HƯƠNG",
+  "dateOfBirth": "10/06/1966",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.009",
+  "fullName": "HỒ VĂN CẨM",
+  "dateOfBirth": "08/04/1980",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.010",
+  "fullName": "HỒ VĂN DŨNG",
+  "dateOfBirth": "15/06/1976",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.011",
+  "fullName": "HỒ VĂN ĐẶNG",
+  "dateOfBirth": "09/11/1980",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.012",
+  "fullName": "HỒ VĂN ĐẾN",
+  "dateOfBirth": "02/08/1957",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.013",
+  "fullName": "HỒ VĂN ĐỐC",
+  "dateOfBirth": "08/07/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.014",
+  "fullName": "HỒ VĂN LẬY",
+  "dateOfBirth": "03/11/1978",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.015",
+  "fullName": "HỒ VĂN LINH",
+  "dateOfBirth": "06/07/1975",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.016",
+  "fullName": "HỒ VĂN MINH",
+  "dateOfBirth": "04/10/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.017",
+  "fullName": "HỒ VĂN NẬY",
+  "dateOfBirth": "10/01/1976",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.018",
+  "fullName": "HỒ VĂN NGHỆ",
+  "dateOfBirth": "15/09/1959",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.019",
+  "fullName": "HỒ VĂN TRỰC",
+  "dateOfBirth": "03/04/1964",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.020",
+  "fullName": "HỒ VĂN VƯƠNG",
+  "dateOfBirth": "02/05/1986",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.021",
+  "fullName": "HUỲNH MINH NHẬT",
+  "dateOfBirth": "03/11/1978",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.022",
+  "fullName": "HUỲNH NGỌC ĐẠO",
+  "dateOfBirth": "01/02/1957",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.023",
+  "fullName": "HUỲNH THANH BẰNG",
+  "dateOfBirth": "02/06/1966",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.024",
+  "fullName": "HUỲNH THANH ĐẠT",
+  "dateOfBirth": "04/11/1983",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.025",
+  "fullName": "HUỲNH THANH ĐỊNH",
+  "dateOfBirth": "27/08/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.026",
+  "fullName": "HUỲNH THANH LONG",
+  "dateOfBirth": "17/08/1954",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.027",
+  "fullName": "HUỲNH THANH THÀNH",
+  "dateOfBirth": "04/09/1992",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.028",
+  "fullName": "HUỲNH VĂN KHÁNH",
+  "dateOfBirth": "03/09/1949",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.029",
+  "fullName": "HUỲNH VĂN MÁT",
+  "dateOfBirth": "20/04/1969",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.030",
+  "fullName": "HUỲNH VĂN NGÀ",
+  "dateOfBirth": "10/09/1979",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.031",
+  "fullName": "HUỲNH VĂN THOẢNG",
+  "dateOfBirth": "20/01/1975",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.032",
+  "fullName": "LÂM THỊ NGA",
+  "dateOfBirth": "11/05/1977",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.033",
+  "fullName": "LÂM VĂN CỦA",
+  "dateOfBirth": "05/11/1951",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.034",
+  "fullName": "LÂM VĂN TIẾN",
+  "dateOfBirth": "02/11/1979",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.035",
+  "fullName": "LÂM VĂN THẮNG",
+  "dateOfBirth": "12/06/1982",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.036",
+  "fullName": "LÊ ANH TUẤN",
+  "dateOfBirth": "20/05/1994",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.037",
+  "fullName": "LÊ NGỌC TÂY",
+  "dateOfBirth": "30/11/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.038",
+  "fullName": "LÊ NGUYÊN THẢO",
+  "dateOfBirth": "22/11/1993",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.039",
+  "fullName": "LÊ THÀNH BI",
+  "dateOfBirth": "01/11/1985",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.040",
+  "fullName": "LÊ THÀNH SÁU",
+  "dateOfBirth": "23/04/1991",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.041",
+  "fullName": "LÊ THÂN MẾN",
+  "dateOfBirth": "04/12/1990",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.042",
+  "fullName": "LÊ THỊ BƯNG",
+  "dateOfBirth": "04/08/1945",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.043",
+  "fullName": "LÊ THỊ ĐẸP",
+  "dateOfBirth": "01/06/1964",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.044",
+  "fullName": "LÊ THỊ GÁI",
+  "dateOfBirth": "04/09/1975",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.045",
+  "fullName": "LÊ THỊ GÁI",
+  "dateOfBirth": "07/10/1975",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.046",
+  "fullName": "LÊ THỊ HÈN",
+  "dateOfBirth": "11/02/1964",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.047",
+  "fullName": "LÊ THỊ HỮU",
+  "dateOfBirth": "13/07/1962",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.048",
+  "fullName": "LÊ THỊ LAN",
+  "dateOfBirth": "12/01/1978",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.049",
+  "fullName": "LÊ THỊ MỸ HẾT",
+  "dateOfBirth": "23/07/1981",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.050",
+  "fullName": "LÊ THỊ QUA",
+  "dateOfBirth": "15/07/1966",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.051",
+  "fullName": "LÊ THỊ TẬP",
+  "dateOfBirth": "20/05/1961",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.052",
+  "fullName": "LÊ TRỌNG QUÁ",
+  "dateOfBirth": "04/07/1980",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.053",
+  "fullName": "LÊ VĂN BẢY",
+  "dateOfBirth": "16/04/1969",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.054",
+  "fullName": "LÊ VĂN CÒN",
+  "dateOfBirth": "09/01/1967",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.055",
+  "fullName": "LÊ VĂN CƯỜNG",
+  "dateOfBirth": "20/04/1975",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.056",
+  "fullName": "LÊ VĂN CHEN",
+  "dateOfBirth": "12/09/1953",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.057",
+  "fullName": "LÊ VĂN CHUM",
+  "dateOfBirth": "01/01/1956",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.058",
+  "fullName": "LÊ VĂN DŨNG",
+  "dateOfBirth": "08/05/1962",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.059",
+  "fullName": "LÊ VĂN DƯỠNG",
+  "dateOfBirth": "25/07/1987",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.060",
+  "fullName": "LÊ VĂN HIỀN",
+  "dateOfBirth": "02/08/1952",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.061",
+  "fullName": "LÊ VĂN HÒA",
+  "dateOfBirth": "29/11/1988",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.062",
+  "fullName": "LÊ VĂN LANG",
+  "dateOfBirth": "20/07/1974",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.063",
+  "fullName": "LÊ VĂN LỰC",
+  "dateOfBirth": "05/06/1982",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.064",
+  "fullName": "LÊ VĂN MÙA",
+  "dateOfBirth": "14/04/1983",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.065",
+  "fullName": "LÊ VĂN MÚC",
+  "dateOfBirth": "06/02/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.066",
+  "fullName": "LÊ VĂN PHƯỚC",
+  "dateOfBirth": "25/05/1983",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.067",
+  "fullName": "LÊ VĂN SAY",
+  "dateOfBirth": "14/10/1958",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.068",
+  "fullName": "LÊ VĂN TÂN",
+  "dateOfBirth": "10/05/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.069",
+  "fullName": "LÊ VĂN THÁI",
+  "dateOfBirth": "08/02/1956",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.070",
+  "fullName": "LÊ VĂN THÀNH",
+  "dateOfBirth": "05/10/1969",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.071",
+  "fullName": "LÊ VĂN THÀNH",
+  "dateOfBirth": "03/04/1966",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.072",
+  "fullName": "LÊ VĂN XIN",
+  "dateOfBirth": "10/12/1962",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.073",
+  "fullName": "NGÔ ĐỨC SÁNG",
+  "dateOfBirth": "09/09/1989",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.074",
+  "fullName": "NGÔ VĂN SƠN",
+  "dateOfBirth": "02/08/1968",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.075",
+  "fullName": "NGUYỄN BÔNG",
+  "dateOfBirth": "20/10/1963",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.076",
+  "fullName": "NGUYỄN ĐỨC SƠN",
+  "dateOfBirth": "16/01/1973",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.077",
+  "fullName": "NGUYỄN KIM HIẾU",
+  "dateOfBirth": "15/04/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.078",
+  "fullName": "NGUYỄN MINH NHẬT",
+  "dateOfBirth": "10/12/1954",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.079",
+  "fullName": "NGUYỄN MINH TÂN",
+  "dateOfBirth": "17/07/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.080",
+  "fullName": "NGUYỄN TẤN NGỌC",
+  "dateOfBirth": "09/01/1951",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.081",
+  "fullName": "NGUYỄN TÂY SƠN",
+  "dateOfBirth": "05/04/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.082",
+  "fullName": "NGUYỄN THANH BÌNH",
+  "dateOfBirth": "22/08/1982",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.083",
+  "fullName": "NGUYỄN THANH NHÃ",
+  "dateOfBirth": "03/07/1979",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.084",
+  "fullName": "NGUYỄN THANH TRỌNG",
+  "dateOfBirth": "16/07/1997",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.085",
+  "fullName": "NGUYỄN THỊ BẾN",
+  "dateOfBirth": "10/02/1965",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.086",
+  "fullName": "NGUYỄN THỊ DỤC",
+  "dateOfBirth": "02/05/1997",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.087",
+  "fullName": "NGUYỄN THỊ HUẾ",
+  "dateOfBirth": "01/03/1948",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.088",
+  "fullName": "NGUYỄN THỊ LẶNG",
+  "dateOfBirth": "10/05/1929",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.089",
+  "fullName": "NGUYỄN THỊ LƯỢM",
+  "dateOfBirth": "20/05/1968",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.090",
+  "fullName": "NGUYỄN THỊ LÝ",
+  "dateOfBirth": "16/06/1972",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.091",
+  "fullName": "NGUYỄN THỊ NỞ",
+  "dateOfBirth": "09/02/1951",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.092",
+  "fullName": "NGUYỄN THỊ NGỌC NGA",
+  "dateOfBirth": "11/02/1983",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.093",
+  "fullName": "NGUYỄN THỊ NGON",
+  "dateOfBirth": "06/06/1968",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.094",
+  "fullName": "NGUYỄN THỊ NHỜ",
+  "dateOfBirth": "01/09/1946",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.095",
+  "fullName": "NGUYỄN THỊ QUẢNG",
+  "dateOfBirth": "05/07/1946",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.096",
+  "fullName": "NGUYỄN THỊ RIÊU",
+  "dateOfBirth": "01/01/1957",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.097",
+  "fullName": "NGUYỄN THỊ TỐT",
+  "dateOfBirth": "02/04/1961",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.098",
+  "fullName": "NGUYỄN THỊ THẢNH",
+  "dateOfBirth": "02/03/1963",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.099",
+  "fullName": "NGUYỄN VĂN BI",
+  "dateOfBirth": "10/08/1967",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.100",
+  "fullName": "NGUYỄN VĂN BÌNH",
+  "dateOfBirth": "03/12/1970",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.101",
+  "fullName": "NGUYỄN VĂN DUY",
+  "dateOfBirth": "02/09/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.102",
+  "fullName": "NGUYỄN VĂN ĐIỀU",
+  "dateOfBirth": "22/06/1966",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.103",
+  "fullName": "NGUYỄN VĂN ĐIỀU",
+  "dateOfBirth": "05/08/1972",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.104",
+  "fullName": "NGUYỄN VĂN HẢI",
+  "dateOfBirth": "11/04/1969",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.105",
+  "fullName": "NGUYỄN VĂN HẠNH",
+  "dateOfBirth": "01/05/1965",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.106",
+  "fullName": "NGUYỄN VĂN HÁT",
+  "dateOfBirth": "08/08/1962",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.107",
+  "fullName": "NGUYỄN VĂN HIỀN",
+  "dateOfBirth": "24/10/1967",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.108",
+  "fullName": "NGUYỄN VĂN KỲ",
+  "dateOfBirth": "18/06/2004",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.109",
+  "fullName": "NGUYỄN VĂN KỲ",
+  "dateOfBirth": "20/10/1961",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.110",
+  "fullName": "NGUYỄN VĂN KHA",
+  "dateOfBirth": "21/10/1961",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.111",
+  "fullName": "NGUYỄN VĂN KHỎI",
+  "dateOfBirth": "12/04/1966",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.112",
+  "fullName": "NGUYỄN VĂN KHỨ",
+  "dateOfBirth": "29/10/1986",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.113",
+  "fullName": "NGUYỄN VĂN NGỬA",
+  "dateOfBirth": "08/09/1946",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.114",
+  "fullName": "NGUYỄN VĂN QUÁ",
+  "dateOfBirth": "12/03/1964",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.115",
+  "fullName": "NGUYỄN VĂN QUÁ",
+  "dateOfBirth": "02/09/1966",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.116",
+  "fullName": "NGUYỄN VĂN SUM",
+  "dateOfBirth": "20/10/1939",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.117",
+  "fullName": "NGUYỄN VĂN SUỐT",
+  "dateOfBirth": "02/07/1962",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.118",
+  "fullName": "NGUYỄN VĂN TÙNG",
+  "dateOfBirth": "25/06/1987",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.119",
+  "fullName": "NGUYỄN VĂN THẮNG",
+  "dateOfBirth": "22/08/1986",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.120",
+  "fullName": "NGUYỄN VĂN VẠN",
+  "dateOfBirth": "10/04/1974",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.121",
+  "fullName": "NGUYỄN XUÂN BÁCH",
+  "dateOfBirth": "07/11/2004",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.122",
+  "fullName": "PHẠM ĐÌNH THUẬN",
+  "dateOfBirth": "21/06/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.123",
+  "fullName": "PHẠM NHƯ LY",
+  "dateOfBirth": "01/11/1995",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.124",
+  "fullName": "PHẠM THỊ CẢNH",
+  "dateOfBirth": "01/02/1969",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.125",
+  "fullName": "PHẠM THỊ THỨ",
+  "dateOfBirth": "24/07/1981",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.126",
+  "fullName": "PHẠM VĂN BẠO",
+  "dateOfBirth": "06/01/1984",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.127",
+  "fullName": "PHẠM VĂN CẠCH",
+  "dateOfBirth": "09/02/1968",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.128",
+  "fullName": "PHẠM VĂN CƯ",
+  "dateOfBirth": "10/05/1959",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.129",
+  "fullName": "PHẠM VĂN HÙNG",
+  "dateOfBirth": "02/04/1957",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.130",
+  "fullName": "PHẠM VĂN HƯƠNG",
+  "dateOfBirth": "06/07/1971",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.131",
+  "fullName": "PHẠM VĂN MINH",
+  "dateOfBirth": "06/08/1989",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.132",
+  "fullName": "PHẠM VĂN NẠT",
+  "dateOfBirth": "01/01/1962",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.133",
+  "fullName": "PHẠM VĂN PHÁT",
+  "dateOfBirth": "13/07/1965",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.134",
+  "fullName": "PHẠM VĂN PHỤNG",
+  "dateOfBirth": "28/08/1968",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.135",
+  "fullName": "PHẠM VĂN RỠ",
+  "dateOfBirth": "04/12/1991",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.136",
+  "fullName": "PHAN NGỌC TÂM",
+  "dateOfBirth": "20/11/1986",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.137",
+  "fullName": "PHAN THÀNH NHƠN",
+  "dateOfBirth": "12/10/1976",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.138",
+  "fullName": "PHAN THANH VƯƠNG",
+  "dateOfBirth": "24/02/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.139",
+  "fullName": "PHAN THỊ ANH",
+  "dateOfBirth": "10/10/1972",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.140",
+  "fullName": "PHAN THỊ XÍ",
+  "dateOfBirth": "05/05/1952",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.141",
+  "fullName": "PHAN VĂN DŨNG",
+  "dateOfBirth": "15/05/1981",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.142",
+  "fullName": "PHAN VĂN GIỎI",
+  "dateOfBirth": "25/07/1989",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.143",
+  "fullName": "PHAN VĂN HIỀN",
+  "dateOfBirth": "10/12/1956",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.144",
+  "fullName": "PHAN VĂN LÀM",
+  "dateOfBirth": "24/09/1991",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.145",
+  "fullName": "PHAN VĂN THẮNG",
+  "dateOfBirth": "10/03/1984",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.146",
+  "fullName": "THÁI VĂN ĐƯƠNG",
+  "dateOfBirth": "02/03/1965",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.147",
+  "fullName": "THÁI VĂN SỰ",
+  "dateOfBirth": "08/03/1970",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.148",
+  "fullName": "TRẦN ĐÌNH DUY",
+  "dateOfBirth": "12/03/1979",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.149",
+  "fullName": "TRẦN ĐÌNH SÁO",
+  "dateOfBirth": "11/10/1961",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.150",
+  "fullName": "TRẦN HUỆ THIỆN",
+  "dateOfBirth": "05/03/1990",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.151",
+  "fullName": "TRẦN HỮU PHƯỚC",
+  "dateOfBirth": "25/03/1968",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.152",
+  "fullName": "TRẦN MINH VANG",
+  "dateOfBirth": "13/04/1995",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.153",
+  "fullName": "TRẦN MINH VIỆT",
+  "dateOfBirth": "11/09/1975",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.154",
+  "fullName": "TRẦN NÀ",
+  "dateOfBirth": "04/08/1970",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.155",
+  "fullName": "TRẦN NGỌC CHÂU",
+  "dateOfBirth": "02/02/1944",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.156",
+  "fullName": "TRẦN NGỌC HẢO",
+  "dateOfBirth": "05/04/1988",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.157",
+  "fullName": "TRẦN THÀNH DANH",
+  "dateOfBirth": "28/11/1988",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.158",
+  "fullName": "TRẦN THỊ CHI",
+  "dateOfBirth": "08/08/1970",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.159",
+  "fullName": "TRẦN THỊ HOA",
+  "dateOfBirth": "19/03/1968",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.160",
+  "fullName": "TRẦN THỊ LÃNG",
+  "dateOfBirth": "01/01/1965",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.161",
+  "fullName": "TRẦN THỊ NGÀO",
+  "dateOfBirth": "08/06/1953",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.162",
+  "fullName": "TRẦN VĂN BỐN",
+  "dateOfBirth": "02/07/1976",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.163",
+  "fullName": "TRẦN VĂN CƯ",
+  "dateOfBirth": "05/01/1970",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.164",
+  "fullName": "TRẦN VĂN HÀO",
+  "dateOfBirth": "10/12/1963",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.165",
+  "fullName": "TRẦN VĂN HIỆP",
+  "dateOfBirth": "20/08/1965",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.166",
+  "fullName": "TRẦN VĂN LẬP",
+  "dateOfBirth": "01/01/1955",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.167",
+  "fullName": "TRẦN VĂN QUÝ",
+  "dateOfBirth": "20/08/1991",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.168",
+  "fullName": "TRẦN VĂN TÂN",
+  "dateOfBirth": "23/04/1979",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.169",
+  "fullName": "TRẦN VĂN THÂN",
+  "dateOfBirth": "04/01/1986",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.170",
+  "fullName": "TRẦN VĂN THUẬN",
+  "dateOfBirth": "29/08/1992",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.171",
+  "fullName": "TRẦN VĂN TRỢT",
+  "dateOfBirth": "10/04/1939",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.172",
+  "fullName": "TRƯƠNG VĂN LANH",
+  "dateOfBirth": "01/02/1966",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.173",
+  "fullName": "TRƯƠNG VĂN PHƯỚC",
+  "dateOfBirth": "17/04/1971",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.174",
+  "fullName": "VÕ THÀNH ĐƯỢC",
+  "dateOfBirth": "27/01/1988",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.175",
+  "fullName": "VÕ THỊ BÍCH THU",
+  "dateOfBirth": "22/11/1963",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.176",
+  "fullName": "VÕ THỊ MINH",
+  "dateOfBirth": "09/01/1954",
+  "gender": "Nữ",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.177",
+  "fullName": "VÕ VĂN KIỂM",
+  "dateOfBirth": "18/12/1960",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.178",
+  "fullName": "VÕ VĂN THANH",
+  "dateOfBirth": "14/03/1973",
+  "gender": "Nam",
+  "village": "Thôn Đông"
+ },
+ {
+  "id": "CLX.111.179",
+  "fullName": "DƯƠNG THỊ KIM LIÊN",
+  "dateOfBirth": "15/03/1959",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.180",
+  "fullName": "ĐẶNG NGỌC ĐỊNH",
+  "dateOfBirth": "18/04/1977",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.181",
+  "fullName": "ĐỖ CAO THIÊN",
+  "dateOfBirth": "13/03/1981",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.182",
+  "fullName": "HỒ NHÂN TIẾN",
+  "dateOfBirth": "20/10/1992",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.183",
+  "fullName": "HỒ NHÂN TUẤN",
+  "dateOfBirth": "16/01/1990",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.184",
+  "fullName": "HỒ THỊ NGÀO",
+  "dateOfBirth": "01/01/1951",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.185",
+  "fullName": "HỒ VĂN CHƠN",
+  "dateOfBirth": "03/07/1979",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.186",
+  "fullName": "HỒ VĂN TOAN",
+  "dateOfBirth": "10/02/1947",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.187",
+  "fullName": "HỒ VĂN THOẠI",
+  "dateOfBirth": "19/09/1979",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.188",
+  "fullName": "HỒ VĂN XIN",
+  "dateOfBirth": "17/09/1970",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.189",
+  "fullName": "HUỲNH THỊ HOA",
+  "dateOfBirth": "22/03/1975",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.190",
+  "fullName": "HUỲNH THỊ XUÂN",
+  "dateOfBirth": "19/09/1958",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.191",
+  "fullName": "LÊ NGỌC HÀ",
+  "dateOfBirth": "22/02/1988",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.192",
+  "fullName": "LÊ NGỌC THẬN",
+  "dateOfBirth": "20/09/1983",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.193",
+  "fullName": "LÊ TẤN SĨ",
+  "dateOfBirth": "02/07/1972",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.194",
+  "fullName": "LÊ THÀNH ĐÀI",
+  "dateOfBirth": "26/07/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.195",
+  "fullName": "LÊ THÀNH TÂN",
+  "dateOfBirth": "03/10/1970",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.196",
+  "fullName": "LÊ THÀNH TRUNG",
+  "dateOfBirth": "05/05/1967",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.197",
+  "fullName": "LÊ THỊ ANH",
+  "dateOfBirth": "19/07/1951",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.198",
+  "fullName": "LÊ THỊ GÁI",
+  "dateOfBirth": "10/08/1970",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.199",
+  "fullName": "LÊ THỊ HỒNG NGA",
+  "dateOfBirth": "16/08/1968",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.200",
+  "fullName": "LÊ THỊ NHI",
+  "dateOfBirth": "12/09/1954",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.201",
+  "fullName": "LÊ VĂN BÌNH",
+  "dateOfBirth": "12/03/1949",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.202",
+  "fullName": "LÊ VĂN CU",
+  "dateOfBirth": "08/06/1968",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.203",
+  "fullName": "LÊ VĂN GIÁ",
+  "dateOfBirth": "17/08/1970",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.204",
+  "fullName": "LÊ VĂN LUẬN",
+  "dateOfBirth": "16/05/1984",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.205",
+  "fullName": "LÊ VĂN LƯỢNG",
+  "dateOfBirth": "04/06/1993",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.206",
+  "fullName": "LÊ VĂN MÌ",
+  "dateOfBirth": "20/11/1971",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.207",
+  "fullName": "LÊ VĂN PHÚC",
+  "dateOfBirth": "12/08/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.208",
+  "fullName": "LÊ VĂN SÁO",
+  "dateOfBirth": "09/12/1979",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.209",
+  "fullName": "LÊ VĂN TÂY",
+  "dateOfBirth": "10/10/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.210",
+  "fullName": "NGUYỄN CAO TỰ",
+  "dateOfBirth": "11/05/1960",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.211",
+  "fullName": "NGUYỄN ĐỨC ĐẠT",
+  "dateOfBirth": "08/08/1976",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.212",
+  "fullName": "NGUYỄN HẠ LÀO",
+  "dateOfBirth": "11/01/1985",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.213",
+  "fullName": "NGUYỄN HIẾU",
+  "dateOfBirth": "04/06/1967",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.214",
+  "fullName": "NGUYỄN KIM PHỤNG",
+  "dateOfBirth": "11/01/1955",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.215",
+  "fullName": "NGUYỄN MẠNH THẮNG",
+  "dateOfBirth": "25/12/2004",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.216",
+  "fullName": "NGUYỄN MINH ĐÀI",
+  "dateOfBirth": "12/10/1977",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.217",
+  "fullName": "NGUYỄN MINH TUẤN",
+  "dateOfBirth": "12/02/1973",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.218",
+  "fullName": "NGUYỄN QUYNH",
+  "dateOfBirth": "20/05/1981",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.219",
+  "fullName": "NGUYỄN TẤN PHONG",
+  "dateOfBirth": "15/08/1983",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.220",
+  "fullName": "NGUYỄN THỊ ÁI",
+  "dateOfBirth": "21/10/1964",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.221",
+  "fullName": "NGUYỄN THỊ BÍCH LIÊN",
+  "dateOfBirth": "01/08/1969",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.222",
+  "fullName": "NGUYỄN THỊ ĐẸP",
+  "dateOfBirth": "19/12/1956",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.223",
+  "fullName": "NGUYỄN THỊ GÁI",
+  "dateOfBirth": "14/02/1964",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.224",
+  "fullName": "NGUYỄN THỊ HOA",
+  "dateOfBirth": "01/01/1955",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.225",
+  "fullName": "NGUYỄN THỊ HOA",
+  "dateOfBirth": "13/01/1965",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.226",
+  "fullName": "NGUYỄN THỊ KIM HƯƠNG",
+  "dateOfBirth": "12/03/1969",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.227",
+  "fullName": "NGUYỄN THỊ LIN",
+  "dateOfBirth": "03/05/1964",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.228",
+  "fullName": "NGUYỄN THỊ MẸO",
+  "dateOfBirth": "15/09/1938",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.229",
+  "fullName": "NGUYỄN THỊ MINH",
+  "dateOfBirth": "01/06/1953",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.230",
+  "fullName": "NGUYỄN THỊ MƯỜI",
+  "dateOfBirth": "10/04/1960",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.231",
+  "fullName": "NGUYỄN THỊ MỸ LY",
+  "dateOfBirth": "14/11/1984",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.232",
+  "fullName": "NGUYỄN THỊ MỸ TRANG",
+  "dateOfBirth": "21/01/1981",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.233",
+  "fullName": "NGUYỄN THỊ PHƯỚC",
+  "dateOfBirth": "20/07/1960",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.234",
+  "fullName": "NGUYỄN THỊ PHƯỢNG",
+  "dateOfBirth": "02/02/1959",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.235",
+  "fullName": "NGUYỄN THỊ THẢO",
+  "dateOfBirth": "01/07/1983",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.236",
+  "fullName": "NGUYỄN THỊ THÚY HOA",
+  "dateOfBirth": "06/02/1981",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.237",
+  "fullName": "NGUYỄN TRỌNG THÀNH",
+  "dateOfBirth": "15/03/1991",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.238",
+  "fullName": "NGUYỄN VĂN BÉ",
+  "dateOfBirth": "02/04/1975",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.239",
+  "fullName": "NGUYỄN VĂN CƯỠNG",
+  "dateOfBirth": "17/11/1979",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.240",
+  "fullName": "NGUYỄN VĂN CHI",
+  "dateOfBirth": "08/08/1968",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.241",
+  "fullName": "NGUYỄN VĂN ĐỦ",
+  "dateOfBirth": "20/04/1969",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.242",
+  "fullName": "NGUYỄN VĂN HẠNH",
+  "dateOfBirth": "15/10/1942",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.243",
+  "fullName": "NGUYỄN VĂN HẠNH",
+  "dateOfBirth": "09/05/1954",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.244",
+  "fullName": "NGUYỄN VĂN HOÀI",
+  "dateOfBirth": "16/06/1954",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.245",
+  "fullName": "NGUYỄN VĂN HUẤN",
+  "dateOfBirth": "05/04/1969",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.246",
+  "fullName": "NGUYỄN VĂN KHÁNH",
+  "dateOfBirth": "02/04/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.247",
+  "fullName": "NGUYỄN VĂN KHƯƠNG",
+  "dateOfBirth": "11/07/1953",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.248",
+  "fullName": "NGUYỄN VĂN LÙM",
+  "dateOfBirth": "05/10/1973",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.249",
+  "fullName": "NGUYỄN VĂN MẬT",
+  "dateOfBirth": "11/01/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.250",
+  "fullName": "NGUYỄN VĂN NGỌC",
+  "dateOfBirth": "09/05/1964",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.251",
+  "fullName": "NGUYỄN VĂN TÂN",
+  "dateOfBirth": "08/06/1971",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.252",
+  "fullName": "NGUYỄN VĂN TẤN",
+  "dateOfBirth": "01/01/1955",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.253",
+  "fullName": "NGUYỄN VĂN TOÀN",
+  "dateOfBirth": "08/10/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.254",
+  "fullName": "NGUYỄN VĂN TƯỜNG",
+  "dateOfBirth": "14/10/1971",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.255",
+  "fullName": "NGUYỄN VĂN THẢ",
+  "dateOfBirth": "10/06/1963",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.256",
+  "fullName": "NGUYỄN VĂN THÁI",
+  "dateOfBirth": "18/10/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.257",
+  "fullName": "NGUYỄN VĂN THẬT",
+  "dateOfBirth": "25/01/1987",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.258",
+  "fullName": "NGUYỄN VĂN THUẬN",
+  "dateOfBirth": "01/03/1985",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.259",
+  "fullName": "NGUYỄN VĂN VÂN",
+  "dateOfBirth": "10/11/1965",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.260",
+  "fullName": "NGUYỄN XUÂN HIỀN",
+  "dateOfBirth": "06/06/1955",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.261",
+  "fullName": "PHẠM NGỌC LIÊM",
+  "dateOfBirth": "10/06/1967",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.262",
+  "fullName": "PHẠM NGỌC PHONG",
+  "dateOfBirth": "18/10/1991",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.263",
+  "fullName": "PHẠM NGỌC PHƯƠNG",
+  "dateOfBirth": "15/12/1993",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.264",
+  "fullName": "PHẠM NGỌC THANH",
+  "dateOfBirth": "08/10/1965",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.265",
+  "fullName": "PHẠM TẤN GIA",
+  "dateOfBirth": "05/10/1951",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.266",
+  "fullName": "PHẠM TẤN HUY",
+  "dateOfBirth": "02/09/1976",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.267",
+  "fullName": "PHẠM TẤN KHANH",
+  "dateOfBirth": "01/01/1969",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.268",
+  "fullName": "PHẠM THỊ LIỄU",
+  "dateOfBirth": "01/11/1965",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.269",
+  "fullName": "PHẠM VĂN NGÀ",
+  "dateOfBirth": "03/10/1976",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.270",
+  "fullName": "PHẠM VĂN SƯƠNG",
+  "dateOfBirth": "15/12/1953",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.271",
+  "fullName": "PHAN THỊ CÚC",
+  "dateOfBirth": "06/12/1976",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.272",
+  "fullName": "PHAN THỊ HOA",
+  "dateOfBirth": "10/02/1970",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.273",
+  "fullName": "PHAN THỊ LEO",
+  "dateOfBirth": "05/08/1964",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.274",
+  "fullName": "PHAN THỊ NGA",
+  "dateOfBirth": "10/10/1950",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.275",
+  "fullName": "PHAN THỊ PHƠI",
+  "dateOfBirth": "01/01/1939",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.276",
+  "fullName": "PHAN VĂN NINH",
+  "dateOfBirth": "16/06/1973",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.277",
+  "fullName": "PHAN VĂN QUÁ",
+  "dateOfBirth": "09/07/1973",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.278",
+  "fullName": "PHAN VĂN SƠN",
+  "dateOfBirth": "22/06/1970",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.279",
+  "fullName": "PHAN VĂN TUẤN",
+  "dateOfBirth": "11/04/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.280",
+  "fullName": "PHAN VĂN TÙNG",
+  "dateOfBirth": "10/05/1966",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.281",
+  "fullName": "THÁI THỊ TRÍCH",
+  "dateOfBirth": "04/04/1972",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.282",
+  "fullName": "TRẦN ĐÌNH KHẢI",
+  "dateOfBirth": "27/04/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.283",
+  "fullName": "TRẦN MINH CHÍNH",
+  "dateOfBirth": "07/09/1971",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.284",
+  "fullName": "TRẦN MINH HẠNH",
+  "dateOfBirth": "14/12/1982",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.285",
+  "fullName": "TRẦN THỊ NGỌT",
+  "dateOfBirth": "24/06/1950",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.286",
+  "fullName": "TRẦN THỊ VÂN",
+  "dateOfBirth": "18/10/1959",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.287",
+  "fullName": "TRẦN THANH THAO",
+  "dateOfBirth": "04/01/1981",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.288",
+  "fullName": "TRẦN VĂN CU",
+  "dateOfBirth": "17/02/1972",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.289",
+  "fullName": "TRẦN VĂN ĐỊNH",
+  "dateOfBirth": "26/08/1988",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.290",
+  "fullName": "TRẦN VĂN MƯỜI",
+  "dateOfBirth": "05/06/1972",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.291",
+  "fullName": "TRẦN VĂN QUÊN",
+  "dateOfBirth": "04/08/1967",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.292",
+  "fullName": "TRẦN VĂN TƯỜNG",
+  "dateOfBirth": "02/02/1990",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.293",
+  "fullName": "TRẦN VĂN THIÊN",
+  "dateOfBirth": "19/02/1994",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.294",
+  "fullName": "TRƯƠNG NGỌC THANH",
+  "dateOfBirth": "10/03/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.295",
+  "fullName": "TRƯƠNG THỊ BA",
+  "dateOfBirth": "01/07/1943",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.296",
+  "fullName": "TRƯƠNG THỊ LOAN",
+  "dateOfBirth": "20/03/1935",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.297",
+  "fullName": "TRƯƠNG VĂN DIỄU",
+  "dateOfBirth": "10/09/1964",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.298",
+  "fullName": "VÕ THỊ SANG",
+  "dateOfBirth": "09/10/1946",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.299",
+  "fullName": "VÕ XUÂN HẢI",
+  "dateOfBirth": "26/08/1984",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.300",
+  "fullName": "VÕ XUÂN HIỀN",
+  "dateOfBirth": "23/04/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.301",
+  "fullName": "DƯƠNG CHÍ THIÊN",
+  "dateOfBirth": "02/12/1980",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.302",
+  "fullName": "ĐẶNG NGỌC HOAN",
+  "dateOfBirth": "28/08/1979",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.303",
+  "fullName": "ĐẶNG VĂN CHÍN",
+  "dateOfBirth": "08/10/1959",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.304",
+  "fullName": "ĐẶNG VĂN KHÁNH",
+  "dateOfBirth": "10/01/1963",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.305",
+  "fullName": "ĐINH NHƯ VĨNH",
+  "dateOfBirth": "02/03/1987",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.306",
+  "fullName": "ĐINH THỊ GƯƠNG",
+  "dateOfBirth": "19/08/1968",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.307",
+  "fullName": "ĐINH VĂN QUƠN",
+  "dateOfBirth": "20/01/1965",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.308",
+  "fullName": "ĐỖ CAO DŨNG",
+  "dateOfBirth": "15/04/1962",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.309",
+  "fullName": "ĐỖ THỊ DUN",
+  "dateOfBirth": "02/03/1941",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.310",
+  "fullName": "HỒ DUY LÂM",
+  "dateOfBirth": "20/06/1991",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.311",
+  "fullName": "HỒ MAI HUY",
+  "dateOfBirth": "17/09/1978",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.312",
+  "fullName": "HỒ NHẬT LỆ",
+  "dateOfBirth": "07/12/1978",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.313",
+  "fullName": "HỒ THẾ TRUNG",
+  "dateOfBirth": "21/01/1988",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.314",
+  "fullName": "HỒ THỊ CHÓ",
+  "dateOfBirth": "08/07/1944",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.315",
+  "fullName": "HỒ VĂN CƯỜNG",
+  "dateOfBirth": "20/01/1970",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.316",
+  "fullName": "HỒ VĂN DÀNG",
+  "dateOfBirth": "08/09/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.317",
+  "fullName": "HỒ VĂN KÌNH",
+  "dateOfBirth": "22/09/1972",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.318",
+  "fullName": "HUỲNH ĐÌNH BỨC",
+  "dateOfBirth": "10/10/1962",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.319",
+  "fullName": "HUỲNH ĐÌNH NHẤT",
+  "dateOfBirth": "25/04/1988",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.320",
+  "fullName": "HUỲNH ĐÌNH QUYẾT",
+  "dateOfBirth": "14/08/1991",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.321",
+  "fullName": "HUỲNH MINH CHÂU",
+  "dateOfBirth": "09/05/1954",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.322",
+  "fullName": "HUỲNH MINH PHÁP",
+  "dateOfBirth": "16/07/1974",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.323",
+  "fullName": "HUỲNH NGỌC HIẾU",
+  "dateOfBirth": "24/08/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.324",
+  "fullName": "HUỲNH NGỌC HÓA",
+  "dateOfBirth": "10/09/1978",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.325",
+  "fullName": "HUỲNH THANH TRÀ",
+  "dateOfBirth": "02/09/1952",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.326",
+  "fullName": "HUỲNH THANH TRÍ",
+  "dateOfBirth": "12/12/1973",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.327",
+  "fullName": "HUỲNH THANH TRÚC",
+  "dateOfBirth": "02/09/1969",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.328",
+  "fullName": "HUỲNH THỊ ẨN",
+  "dateOfBirth": "05/09/1958",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.329",
+  "fullName": "HUỲNH THỊ DIỆU",
+  "dateOfBirth": "06/07/1974",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.330",
+  "fullName": "HUỲNH THỊ KHÔNG",
+  "dateOfBirth": "30/11/1957",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.331",
+  "fullName": "HUỲNH THỊ MỸ HIỆP",
+  "dateOfBirth": "15/04/1984",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.332",
+  "fullName": "HUỲNH THỊ NGÀ",
+  "dateOfBirth": "10/09/1961",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.333",
+  "fullName": "HUỲNH THỊ NGÃI",
+  "dateOfBirth": "10/11/1963",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.334",
+  "fullName": "HUỲNH THỊ THU SA",
+  "dateOfBirth": "18/12/1992",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.335",
+  "fullName": "HUỲNH VĂN HÓA",
+  "dateOfBirth": "06/03/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.336",
+  "fullName": "HUỲNH VĂN MAY",
+  "dateOfBirth": "08/04/1966",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.337",
+  "fullName": "HUỲNH VĂN NHANH",
+  "dateOfBirth": "26/02/1982",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.338",
+  "fullName": "HUỲNH VĂN NHỨT",
+  "dateOfBirth": "26/06/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.339",
+  "fullName": "LÊ HIỀN THY",
+  "dateOfBirth": "25/12/2012",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.340",
+  "fullName": "LÊ HÙNG ĐẲNG",
+  "dateOfBirth": "02/10/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.341",
+  "fullName": "LÊ NGUYÊN ĐẠI",
+  "dateOfBirth": "18/07/1955",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.342",
+  "fullName": "LÊ THỊ Á",
+  "dateOfBirth": "11/08/1976",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.343",
+  "fullName": "LÊ THỊ KIM ANH",
+  "dateOfBirth": "19/03/1942",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.344",
+  "fullName": "LÊ THỊ LẮNG",
+  "dateOfBirth": "18/10/1961",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.345",
+  "fullName": "LÊ THỊ LÝ",
+  "dateOfBirth": "05/07/1968",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.346",
+  "fullName": "LÊ THỊ MI MI",
+  "dateOfBirth": "30/07/1982",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.347",
+  "fullName": "LÊ THỊ NHI",
+  "dateOfBirth": "06/08/1969",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.348",
+  "fullName": "LÊ THỊ ỐM",
+  "dateOfBirth": "05/05/1965",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.349",
+  "fullName": "LÊ THỊ PHẨM",
+  "dateOfBirth": "24/04/1973",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.350",
+  "fullName": "LÊ THỊ THANH",
+  "dateOfBirth": "17/08/1976",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.351",
+  "fullName": "LÊ THỊ THAO",
+  "dateOfBirth": "24/07/1979",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.352",
+  "fullName": "LÊ TRỌNG TÀU",
+  "dateOfBirth": "06/03/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.353",
+  "fullName": "LÊ VĂN BẠC",
+  "dateOfBirth": "05/05/1963",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.354",
+  "fullName": "LÊ VĂN CƯỜNG",
+  "dateOfBirth": "25/01/1969",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.355",
+  "fullName": "LÊ VĂN CHUYỂN",
+  "dateOfBirth": "02/11/1989",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.356",
+  "fullName": "LÊ VĂN DÀNG",
+  "dateOfBirth": "20/06/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.357",
+  "fullName": "LÊ VĂN LỰC",
+  "dateOfBirth": "13/08/1969",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.358",
+  "fullName": "LÊ VĂN MẠNH",
+  "dateOfBirth": "10/02/1985",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.359",
+  "fullName": "LÊ VĂN SINH",
+  "dateOfBirth": "21/01/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.360",
+  "fullName": "LÊ VĂN TÂM",
+  "dateOfBirth": "02/03/1966",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.361",
+  "fullName": "LÊ VĂN TÍM",
+  "dateOfBirth": "12/02/1977",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.362",
+  "fullName": "LÊ VĂN THƯƠNG",
+  "dateOfBirth": "24/11/1981",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.363",
+  "fullName": "LÊ VĂN VÂN",
+  "dateOfBirth": "04/02/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.364",
+  "fullName": "LÊ VĂN VẬN",
+  "dateOfBirth": "03/06/1988",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.365",
+  "fullName": "LÝ HÒA THUẬN",
+  "dateOfBirth": "06/06/1966",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.366",
+  "fullName": "MANG THỊ TÁM",
+  "dateOfBirth": "10/09/1949",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.367",
+  "fullName": "NGÔ ĐÌNH NHU",
+  "dateOfBirth": "10/08/1968",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.368",
+  "fullName": "NGÔ HUỲNH HOÀNG",
+  "dateOfBirth": "26/04/1985",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.369",
+  "fullName": "NGÔ THỊ HÒA",
+  "dateOfBirth": "10/10/1953",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.370",
+  "fullName": "NGÔ THỊ MỸ LOAN",
+  "dateOfBirth": "08/04/1969",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.371",
+  "fullName": "NGÔ THỊ XUÂN ĐIỀU",
+  "dateOfBirth": "13/09/1970",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.372",
+  "fullName": "NGÔ VĂN QUÝ",
+  "dateOfBirth": "01/03/1955",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.373",
+  "fullName": "NGUYỄN ANH TÚ",
+  "dateOfBirth": "04/10/1999",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.374",
+  "fullName": "NGUYỄN CHINH",
+  "dateOfBirth": "08/08/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.375",
+  "fullName": "NGUYỄN DƯƠNG SƠN TÙNG",
+  "dateOfBirth": "10/12/1995",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.376",
+  "fullName": "NGUYỄN ĐÌNH HÓA",
+  "dateOfBirth": "21/10/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.377",
+  "fullName": "NGUYỄN ĐÌNH MINH",
+  "dateOfBirth": "10/08/1957",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.378",
+  "fullName": "NGUYỄN ĐÌNH TÍNH",
+  "dateOfBirth": "10/08/1986",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.379",
+  "fullName": "NGUYỄN ĐÌNH VĂN",
+  "dateOfBirth": "19/05/1981",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.380",
+  "fullName": "NGUYỄN ĐỨC TIÊN",
+  "dateOfBirth": "09/06/1977",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.381",
+  "fullName": "NGUYỄN ĐỨC TOÀN",
+  "dateOfBirth": "14/11/1996",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.382",
+  "fullName": "NGUYỄN ĐỨC THIÊN",
+  "dateOfBirth": "28/10/1980",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.383",
+  "fullName": "NGUYỄN ĐỨC TRÃI",
+  "dateOfBirth": "15/07/1978",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.384",
+  "fullName": "NGUYỄN ĐỨC TRẬN",
+  "dateOfBirth": "06/05/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.385",
+  "fullName": "NGUYỄN ĐỨC TRÍ",
+  "dateOfBirth": "10/01/1994",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.386",
+  "fullName": "NGUYỄN ĐỨC TRỌNG",
+  "dateOfBirth": "15/02/1955",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.387",
+  "fullName": "NGUYỄN ĐỨC VÀNG",
+  "dateOfBirth": "01/05/1973",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.388",
+  "fullName": "NGUYỄN ĐỨC Ý",
+  "dateOfBirth": "08/05/1992",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.389",
+  "fullName": "NGUYỄN GIA CÔNG",
+  "dateOfBirth": "10/12/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.390",
+  "fullName": "NGUYỄN HOÀI ÂN",
+  "dateOfBirth": "21/01/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.391",
+  "fullName": "NGUYỄN HOÀI ÂN",
+  "dateOfBirth": "02/02/1990",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.392",
+  "fullName": "NGUYỄN HUỲNH HƯƠNG",
+  "dateOfBirth": "06/09/1993",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.393",
+  "fullName": "NGUYỄN HỮU CHƯƠNG",
+  "dateOfBirth": "14/02/1998",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.394",
+  "fullName": "NGUYỄN KIM BẢO",
+  "dateOfBirth": "11/01/1977",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.395",
+  "fullName": "NGUYỄN KIM SƠN",
+  "dateOfBirth": "10/10/1957",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.396",
+  "fullName": "NGUYỄN KIM TIẾN",
+  "dateOfBirth": "18/06/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.397",
+  "fullName": "NGUYỄN MINH NHẬT",
+  "dateOfBirth": "10/10/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.398",
+  "fullName": "NGUYỄN NGỌC LOAN",
+  "dateOfBirth": "02/10/1955",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.399",
+  "fullName": "NGUYỄN NGỌC THẠNH",
+  "dateOfBirth": "20/09/1980",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.400",
+  "fullName": "NGUYỄN TÚ DUY",
+  "dateOfBirth": "15/04/1984",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.401",
+  "fullName": "NGUYỄN THANH BÌNH",
+  "dateOfBirth": "19/10/1982",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.402",
+  "fullName": "NGUYỄN THÀNH CÔNG",
+  "dateOfBirth": "30/06/1981",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.403",
+  "fullName": "NGUYỄN THÀNH ĐÔNG",
+  "dateOfBirth": "18/05/1979",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.404",
+  "fullName": "NGUYỄN THANH TOẠI",
+  "dateOfBirth": "06/07/1957",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.405",
+  "fullName": "NGUYỄN THANH THƠM",
+  "dateOfBirth": "01/09/1992",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.406",
+  "fullName": "NGUYỄN THANH TRÚC LÀI",
+  "dateOfBirth": "07/05/1994",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.407",
+  "fullName": "NGUYỄN THÀNH VIÊN",
+  "dateOfBirth": "26/04/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.408",
+  "fullName": "NGUYỄN THẾ CHÁNH",
+  "dateOfBirth": "20/01/1980",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.409",
+  "fullName": "NGUYỄN THỊ ÁNH",
+  "dateOfBirth": "20/11/1955",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.410",
+  "fullName": "NGUYỄN THỊ BẢY",
+  "dateOfBirth": "03/06/1968",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.411",
+  "fullName": "NGUYỄN THỊ BIỂU",
+  "dateOfBirth": "10/03/1942",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.412",
+  "fullName": "NGUYỄN THỊ CẦN",
+  "dateOfBirth": "02/07/1967",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.413",
+  "fullName": "NGUYỄN THỊ CÔNG",
+  "dateOfBirth": "26/09/1966",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.414",
+  "fullName": "NGUYỄN THỊ CHÍNH",
+  "dateOfBirth": "18/05/1966",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.415",
+  "fullName": "NGUYỄN THỊ CHÚNG",
+  "dateOfBirth": "01/03/1963",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.416",
+  "fullName": "NGUYỄN THỊ DUÔNG",
+  "dateOfBirth": "20/08/1955",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.417",
+  "fullName": "NGUYỄN THỊ DUYÊN",
+  "dateOfBirth": "12/10/1956",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.418",
+  "fullName": "NGUYỄN THỊ ĐIỂM",
+  "dateOfBirth": "18/02/1977",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.419",
+  "fullName": "NGUYỄN THỊ GÁI",
+  "dateOfBirth": "09/03/1973",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.420",
+  "fullName": "NGUYỄN THỊ HẠNH",
+  "dateOfBirth": "08/07/1973",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.421",
+  "fullName": "NGUYỄN THỊ HẾT",
+  "dateOfBirth": "10/03/1956",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.422",
+  "fullName": "NGUYỄN THỊ HOA",
+  "dateOfBirth": "08/08/1959",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.423",
+  "fullName": "NGUYỄN THỊ HỒNG",
+  "dateOfBirth": "18/09/1956",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.424",
+  "fullName": "NGUYỄN THỊ HỒNG",
+  "dateOfBirth": "17/06/1968",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.425",
+  "fullName": "NGUYỄN THỊ HƯƠNG",
+  "dateOfBirth": "11/11/1969",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.426",
+  "fullName": "NGUYỄN THỊ HƯƠNG",
+  "dateOfBirth": "26/08/1978",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.427",
+  "fullName": "NGUYỄN THỊ HƯỜNG",
+  "dateOfBirth": "04/04/1945",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.428",
+  "fullName": "NGUYỄN THỊ HƯỞNG",
+  "dateOfBirth": "28/09/1980",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.429",
+  "fullName": "NGUYỄN THỊ KÉT",
+  "dateOfBirth": "16/02/1940",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.430",
+  "fullName": "NGUYỄN THỊ LẬM",
+  "dateOfBirth": "08/09/1967",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.431",
+  "fullName": "NGUYỄN THỊ LẬY",
+  "dateOfBirth": "10/06/1959",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.432",
+  "fullName": "NGUYỄN THỊ LỆ THƯƠNG",
+  "dateOfBirth": "06/10/1989",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.433",
+  "fullName": "NGUYỄN THỊ LIÊM",
+  "dateOfBirth": "01/08/1970",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.434",
+  "fullName": "NGUYỄN THỊ MIÊN",
+  "dateOfBirth": "23/12/1962",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.435",
+  "fullName": "NGUYỄN THỊ MINH LINH",
+  "dateOfBirth": "18/03/1994",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.436",
+  "fullName": "NGUYỄN THỊ NÊ",
+  "dateOfBirth": "10/09/1937",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.437",
+  "fullName": "NGUYỄN THỊ NỪNG",
+  "dateOfBirth": "25/03/1963",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.438",
+  "fullName": "NGUYỄN THỊ NGẦN",
+  "dateOfBirth": "10/08/1935",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.439",
+  "fullName": "NGUYỄN THỊ NGHĨ",
+  "dateOfBirth": "10/04/1964",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.440",
+  "fullName": "NGUYỄN THỊ NGOAN",
+  "dateOfBirth": "11/02/1949",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.441",
+  "fullName": "NGUYỄN THỊ PHIÊN",
+  "dateOfBirth": "14/02/1982",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.442",
+  "fullName": "NGUYỄN THỊ QUỲNH NHƯ",
+  "dateOfBirth": "28/03/1991",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.443",
+  "fullName": "NGUYỄN THỊ TƯ",
+  "dateOfBirth": "19/02/1957",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.444",
+  "fullName": "NGUYỄN THỊ THANH NGUYÊN",
+  "dateOfBirth": "03/08/1989",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.445",
+  "fullName": "NGUYỄN THỊ THANH TRÀ",
+  "dateOfBirth": "02/03/1949",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.446",
+  "fullName": "NGUYỄN THỊ THẢO",
+  "dateOfBirth": "16/08/1937",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.447",
+  "fullName": "NGUYỄN THỊ THÊM",
+  "dateOfBirth": "12/07/1962",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.448",
+  "fullName": "NGUYỄN THỊ THƠM",
+  "dateOfBirth": "08/09/1972",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.449",
+  "fullName": "NGUYỄN THỊ VÂN",
+  "dateOfBirth": "20/12/1952",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.450",
+  "fullName": "NGUYỄN TRỌNG DANH",
+  "dateOfBirth": "14/11/1985",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.451",
+  "fullName": "NGUYỄN VĂN BỀN",
+  "dateOfBirth": "04/02/1960",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.452",
+  "fullName": "NGUYỄN VĂN BƯNG",
+  "dateOfBirth": "23/01/1960",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.453",
+  "fullName": "NGUYỄN VĂN CƯỜNG",
+  "dateOfBirth": "11/11/1977",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.454",
+  "fullName": "NGUYỄN VĂN CHI",
+  "dateOfBirth": "16/01/1971",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.455",
+  "fullName": "NGUYỄN VĂN CHIẾN",
+  "dateOfBirth": "28/11/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.456",
+  "fullName": "NGUYỄN VĂN CHỮ",
+  "dateOfBirth": "01/01/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.457",
+  "fullName": "NGUYỄN VĂN CHỨC",
+  "dateOfBirth": "08/08/1976",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.458",
+  "fullName": "NGUYỄN VĂN CHƯƠNG",
+  "dateOfBirth": "18/08/1963",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.459",
+  "fullName": "NGUYỄN VĂN DẺO",
+  "dateOfBirth": "14/04/1966",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.460",
+  "fullName": "NGUYỄN VĂN DƯƠNG",
+  "dateOfBirth": "14/01/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.461",
+  "fullName": "NGUYỄN VĂN GẠCH",
+  "dateOfBirth": "10/02/1948",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.462",
+  "fullName": "NGUYỄN VĂN HÉT",
+  "dateOfBirth": "10/02/1941",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.463",
+  "fullName": "NGUYỄN VĂN HÒA",
+  "dateOfBirth": "14/09/1963",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.464",
+  "fullName": "NGUYỄN VĂN HƠN",
+  "dateOfBirth": "14/03/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.465",
+  "fullName": "NGUYỄN VĂN LIÊM",
+  "dateOfBirth": "01/01/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.466",
+  "fullName": "NGUYỄN VĂN LỢI",
+  "dateOfBirth": "02/04/1960",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.467",
+  "fullName": "NGUYỄN VĂN MÔNG",
+  "dateOfBirth": "20/08/1953",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.468",
+  "fullName": "NGUYỄN VĂN MƯỜI",
+  "dateOfBirth": "10/10/1953",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.469",
+  "fullName": "NGUYỄN VĂN NHẤT",
+  "dateOfBirth": "19/10/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.470",
+  "fullName": "NGUYỄN VĂN NHI",
+  "dateOfBirth": "28/11/1970",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.471",
+  "fullName": "NGUYỄN VĂN NHIÊN",
+  "dateOfBirth": "12/12/1972",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.472",
+  "fullName": "NGUYỄN VĂN PHỨC",
+  "dateOfBirth": "01/02/1968",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.473",
+  "fullName": "NGUYỄN VĂN SÁNG",
+  "dateOfBirth": "11/02/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.474",
+  "fullName": "NGUYỄN VĂN SƠN",
+  "dateOfBirth": "04/04/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.475",
+  "fullName": "NGUYỄN VĂN TIẾN",
+  "dateOfBirth": "19/01/1977",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.476",
+  "fullName": "NGUYỄN VĂN TÚ",
+  "dateOfBirth": "23/02/1994",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.477",
+  "fullName": "NGUYỄN VĂN THÂN",
+  "dateOfBirth": "07/09/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.478",
+  "fullName": "NGUYỄN VĂN THIÊN",
+  "dateOfBirth": "09/08/1986",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.479",
+  "fullName": "NGUYỄN VĂN THƠM",
+  "dateOfBirth": "02/06/1969",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.480",
+  "fullName": "NGUYỄN VĂN THƠM",
+  "dateOfBirth": "05/11/1958",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.481",
+  "fullName": "NGUYỄN VĂN TRỢ",
+  "dateOfBirth": "24/10/1961",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.482",
+  "fullName": "NGUYỄN VĂN TRƯỞNG",
+  "dateOfBirth": "01/02/1974",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.483",
+  "fullName": "NGUYỄN VIẾT THANH",
+  "dateOfBirth": "16/12/1976",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.484",
+  "fullName": "NGUYỄN XUÂN HIỂN",
+  "dateOfBirth": "17/04/1990",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.485",
+  "fullName": "PHẠM LỜI",
+  "dateOfBirth": "20/10/1961",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.486",
+  "fullName": "PHẠM NGỌC THUYỆN",
+  "dateOfBirth": "29/06/1990",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.487",
+  "fullName": "PHẠM NGUYÊN AN",
+  "dateOfBirth": "12/10/1979",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.488",
+  "fullName": "PHẠM THỊ ĐÍNH",
+  "dateOfBirth": "19/10/1972",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.489",
+  "fullName": "PHẠM THỊ NÁCH",
+  "dateOfBirth": "11/11/1954",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.490",
+  "fullName": "PHẠM THỊ NHA",
+  "dateOfBirth": "04/03/1942",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.491",
+  "fullName": "PHẠM THỊ TÂM",
+  "dateOfBirth": "02/09/1972",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.492",
+  "fullName": "PHẠM THỊ UỐNG",
+  "dateOfBirth": "08/08/1974",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.493",
+  "fullName": "PHẠM VĂN CÔNG",
+  "dateOfBirth": "08/02/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.494",
+  "fullName": "PHẠM VĂN HAY",
+  "dateOfBirth": "01/10/1987",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.495",
+  "fullName": "PHẠM VĂN HIẾU",
+  "dateOfBirth": "20/02/1985",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.496",
+  "fullName": "PHẠM VĂN PHƯỞNG",
+  "dateOfBirth": "10/02/1979",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.497",
+  "fullName": "PHẠM VĂN TÂM",
+  "dateOfBirth": "08/05/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.498",
+  "fullName": "PHẠM VĂN XUYÊN",
+  "dateOfBirth": "27/07/1992",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.499",
+  "fullName": "PHAN MINH HOÀNG",
+  "dateOfBirth": "08/09/1990",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.500",
+  "fullName": "PHAN THỊ CỪ",
+  "dateOfBirth": "06/02/1968",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.501",
+  "fullName": "PHAN THỊ HÀ",
+  "dateOfBirth": "29/10/1979",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.502",
+  "fullName": "PHAN THỊ TÚ",
+  "dateOfBirth": "03/06/1967",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.503",
+  "fullName": "PHAN THỊ THÚY HÀ",
+  "dateOfBirth": "23/09/1983",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.504",
+  "fullName": "PHAN VĂN BINH",
+  "dateOfBirth": "08/02/1963",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.505",
+  "fullName": "PHAN VĂN HẠNH",
+  "dateOfBirth": "14/09/1986",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.506",
+  "fullName": "PHAN VĂN HIỆP",
+  "dateOfBirth": "18/12/1983",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.507",
+  "fullName": "PHAN VĂN NIỄN",
+  "dateOfBirth": "02/08/1961",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.508",
+  "fullName": "PHAN VĂN TIẾN",
+  "dateOfBirth": "10/03/1973",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.509",
+  "fullName": "PHAN VĂN TRƯỜNG",
+  "dateOfBirth": "30/05/1993",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.510",
+  "fullName": "TẠ THỊ HỒNG",
+  "dateOfBirth": "24/12/1970",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.511",
+  "fullName": "TẠ THỊ HƯƠNG",
+  "dateOfBirth": "04/10/1952",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.512",
+  "fullName": "TẠ THỊ TÚ ANH",
+  "dateOfBirth": "28/08/1994",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.513",
+  "fullName": "TẠ THỊ THỦY",
+  "dateOfBirth": "18/06/1971",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.514",
+  "fullName": "TẠ VĂN BIỂN",
+  "dateOfBirth": "06/06/1966",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.515",
+  "fullName": "TẠ VĂN BỐN",
+  "dateOfBirth": "07/07/1943",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.516",
+  "fullName": "TẠ VĂN DŨNG",
+  "dateOfBirth": "08/04/1973",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.517",
+  "fullName": "TẠ VĂN HÙNG",
+  "dateOfBirth": "08/06/1970",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.518",
+  "fullName": "TẠ VĂN LÂM",
+  "dateOfBirth": "12/11/1975",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.519",
+  "fullName": "THÁI BỔNG",
+  "dateOfBirth": "10/07/1955",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.520",
+  "fullName": "THÁI THỊ SAO",
+  "dateOfBirth": "02/09/1971",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.521",
+  "fullName": "THÁI THỊ THIỆN",
+  "dateOfBirth": "05/08/1975",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.522",
+  "fullName": "TRẦN MINH CHƠN",
+  "dateOfBirth": "24/06/1994",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.523",
+  "fullName": "TRẦN THẠNH",
+  "dateOfBirth": "21/11/1984",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.524",
+  "fullName": "TRẦN THỊ DẠ",
+  "dateOfBirth": "15/04/1956",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.525",
+  "fullName": "TRẦN THỊ DƯ",
+  "dateOfBirth": "01/05/1967",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.526",
+  "fullName": "TRẦN THỊ GIÓ",
+  "dateOfBirth": "15/11/1958",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.527",
+  "fullName": "TRẦN THỊ HẠNH",
+  "dateOfBirth": "20/02/1936",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.528",
+  "fullName": "TRẦN THỊ LẮM",
+  "dateOfBirth": "18/04/1978",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.529",
+  "fullName": "TRẦN THỊ LỆ CHI",
+  "dateOfBirth": "25/08/1975",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.530",
+  "fullName": "TRẦN THỊ PHƯỢNG",
+  "dateOfBirth": "10/03/1948",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.531",
+  "fullName": "TRẦN THỊ TÝ TY",
+  "dateOfBirth": "24/04/1969",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.532",
+  "fullName": "TRẦN VĂN BẠO",
+  "dateOfBirth": "21/03/1966",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.533",
+  "fullName": "TRẦN VĂN CƯ",
+  "dateOfBirth": "06/09/1967",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.534",
+  "fullName": "TRẦN VĂN CƯỜNG",
+  "dateOfBirth": "14/09/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.535",
+  "fullName": "TRẦN VĂN LÁNG",
+  "dateOfBirth": "02/10/1972",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.536",
+  "fullName": "TRẦN VĂN NAM",
+  "dateOfBirth": "06/05/1972",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.537",
+  "fullName": "TRẦN VĂN TRƯỜNG",
+  "dateOfBirth": "08/10/1976",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.538",
+  "fullName": "TRƯƠNG MINH NHẬT",
+  "dateOfBirth": "15/06/1980",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.539",
+  "fullName": "TRƯƠNG THÀNH THẢO",
+  "dateOfBirth": "13/07/1988",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.540",
+  "fullName": "TRƯƠNG THÀNH VY",
+  "dateOfBirth": "12/11/1997",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.541",
+  "fullName": "TRƯƠNG VĂN DŨNG",
+  "dateOfBirth": "20/05/1962",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.542",
+  "fullName": "TRƯƠNG VĂN ĐỘ",
+  "dateOfBirth": "08/03/1968",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.543",
+  "fullName": "TRƯƠNG VĂN THÁI",
+  "dateOfBirth": "20/09/1964",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.544",
+  "fullName": "VÕ THÁI CHUNG",
+  "dateOfBirth": "01/11/1998",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.545",
+  "fullName": "VÕ THANH HIẾU",
+  "dateOfBirth": "04/07/1988",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.546",
+  "fullName": "VÕ THỊ CHÚT",
+  "dateOfBirth": "06/06/1967",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.547",
+  "fullName": "VÕ THỊ NGỌC",
+  "dateOfBirth": "14/10/1989",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.548",
+  "fullName": "VÕ THỊ RUỘNG",
+  "dateOfBirth": "05/07/1961",
+  "gender": "Nữ",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.549",
+  "fullName": "VÕ VĂN DIỄN",
+  "dateOfBirth": "17/08/1963",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.550",
+  "fullName": "VÕ VĂN DŨNG",
+  "dateOfBirth": "25/07/1975",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.551",
+  "fullName": "VÕ VĂN DỰ",
+  "dateOfBirth": "13/08/1988",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.552",
+  "fullName": "VÕ VĂN NIÊN",
+  "dateOfBirth": "10/08/1962",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.553",
+  "fullName": "VÕ VĂN PHỤNG",
+  "dateOfBirth": "29/05/1991",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.554",
+  "fullName": "VÕ XUÂN DƯ",
+  "dateOfBirth": "10/08/1968",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.555",
+  "fullName": "VÕ XUÂN ƠN",
+  "dateOfBirth": "23/02/1957",
+  "gender": "Nam",
+  "village": "Thôn Tây"
+ },
+ {
+  "id": "CLX.111.556",
+  "fullName": "ĐẶNG THANH HƯỜNG",
+  "dateOfBirth": "10/12/1948",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.557",
+  "fullName": "ĐẶNG VĂN NHU",
+  "dateOfBirth": "14/12/1976",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.558",
+  "fullName": "HỒ HƯƠNG",
+  "dateOfBirth": "08/01/1972",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.559",
+  "fullName": "HỒ NHẬT DUY",
+  "dateOfBirth": "10/10/1983",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.560",
+  "fullName": "HỒ VĂN MẠNH",
+  "dateOfBirth": "16/07/1962",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.561",
+  "fullName": "HỒ VĂN THỐ",
+  "dateOfBirth": "09/11/1977",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.562",
+  "fullName": "HUỲNH THANH PHÚC",
+  "dateOfBirth": "25/11/1966",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.563",
+  "fullName": "HUỲNH VĂN BA",
+  "dateOfBirth": "13/06/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.564",
+  "fullName": "HUỲNH VĂN HIỆP",
+  "dateOfBirth": "17/11/1965",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.565",
+  "fullName": "HUỲNH VĂN THÀNH",
+  "dateOfBirth": "09/09/1970",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.566",
+  "fullName": "LÊ ĐÌNH HUẤN",
+  "dateOfBirth": "02/03/1986",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.567",
+  "fullName": "LÊ MINH VI",
+  "dateOfBirth": "29/01/1989",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.568",
+  "fullName": "LÊ NGỌC BÁU",
+  "dateOfBirth": "04/07/1973",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.569",
+  "fullName": "LÊ TẤN DŨNG",
+  "dateOfBirth": "08/05/1967",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.570",
+  "fullName": "LÊ TẤN TÂN",
+  "dateOfBirth": "20/01/1980",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.571",
+  "fullName": "LÊ THÀNH KHAI",
+  "dateOfBirth": "26/02/1986",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.572",
+  "fullName": "LÊ THỊ BÁI",
+  "dateOfBirth": "10/10/1936",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.573",
+  "fullName": "NGUYỄN MINH TỈNH",
+  "dateOfBirth": "19/09/1991",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.574",
+  "fullName": "NGUYỄN MINH VỊ",
+  "dateOfBirth": "21/04/1983",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.575",
+  "fullName": "NGUYỄN NGỌC HUỆ",
+  "dateOfBirth": "28/01/1988",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.576",
+  "fullName": "NGUYỄN THANH SƠN",
+  "dateOfBirth": "04/07/1964",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.577",
+  "fullName": "NGUYỄN THỊ ĐẠT",
+  "dateOfBirth": "16/07/1946",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.578",
+  "fullName": "NGUYỄN THỊ HỒNG",
+  "dateOfBirth": "02/03/1990",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.579",
+  "fullName": "NGUYỄN THỊ SÊN",
+  "dateOfBirth": "02/04/1957",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.580",
+  "fullName": "NGUYỄN VĂN DÀN",
+  "dateOfBirth": "27/11/1980",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.581",
+  "fullName": "NGUYỄN VĂN ĐỌT",
+  "dateOfBirth": "18/03/1965",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.582",
+  "fullName": "NGUYỄN VĂN HÉT",
+  "dateOfBirth": "01/03/1950",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.583",
+  "fullName": "NGUYỄN VĂN LEM",
+  "dateOfBirth": "09/08/1966",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.584",
+  "fullName": "NGUYỄN VĂN MIN",
+  "dateOfBirth": "01/01/1969",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.585",
+  "fullName": "NGUYỄN VĂN NIÊN",
+  "dateOfBirth": "29/07/1978",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.586",
+  "fullName": "NGUYỄN VĂN NHẬT",
+  "dateOfBirth": "25/12/1974",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.587",
+  "fullName": "NGUYỄN VĂN TIẾN",
+  "dateOfBirth": "15/05/1973",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.588",
+  "fullName": "NGUYỄN VĂN TÚ",
+  "dateOfBirth": "10/03/1969",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.589",
+  "fullName": "NGUYỄN VĂN THANH",
+  "dateOfBirth": "01/12/1971",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.590",
+  "fullName": "NGUYỄN XIN",
+  "dateOfBirth": "07/03/1961",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.591",
+  "fullName": "PHẠM VĂN TƯ",
+  "dateOfBirth": "18/10/1984",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.592",
+  "fullName": "PHAN THỊ BAN",
+  "dateOfBirth": "05/04/1965",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.593",
+  "fullName": "TRẦN ĐÌNH KHOA",
+  "dateOfBirth": "24/01/1979",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.594",
+  "fullName": "TRẦN NGUYỄN TOÁN",
+  "dateOfBirth": "24/12/1997",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.595",
+  "fullName": "TRẦN THANH SƠN",
+  "dateOfBirth": "01/02/1971",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.596",
+  "fullName": "TRẦN VĂN",
+  "dateOfBirth": "01/02/1935",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.597",
+  "fullName": "TRẦN VĂN CU",
+  "dateOfBirth": "03/12/1970",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.598",
+  "fullName": "TRẦN VĂN MỌN",
+  "dateOfBirth": "03/03/1946",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.599",
+  "fullName": "TRẦN VĂN QUÁ",
+  "dateOfBirth": "06/06/1969",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.600",
+  "fullName": "TRẦN VĂN THIẾT",
+  "dateOfBirth": "11/10/1945",
+  "gender": "Nam",
+  "village": "Thôn Trung"
+ },
+ {
+  "id": "CLX.111.601",
+  "fullName": "NGUYỄN THỊ LỰU",
+  "dateOfBirth": "10/12/1944",
+  "gender": "Nữ",
+  "village": "Thôn Trung"
+ }
+]

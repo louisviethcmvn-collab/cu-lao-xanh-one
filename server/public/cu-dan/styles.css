@@ -1,0 +1,89 @@
+:root {
+  --bg: #081119;
+  --panel: #142630;
+  --line: #2b3d45;
+  --text: #f3f8f7;
+  --muted: #9db2bb;
+  --accent: #69dfba;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.45 system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+button, input { font: inherit; }
+button { cursor: pointer; }
+.hidden { display: none !important; }
+.login, .card-view {
+  width: min(860px, calc(100% - 20px));
+  margin: 4vh auto 24px;
+  padding: 18px 14px 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.login { width: min(460px, calc(100% - 20px)); }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { width: 56px; height: 56px; object-fit: contain; }
+.brand small { color: var(--accent); letter-spacing: 0.6px; font-weight: 700; font-size: 11px; }
+.brand h1 { font-size: 22px; margin: 2px 0 0; }
+.login-copy { color: var(--muted); margin: 16px 0; }
+.login form, .field, #password-form { display: flex; flex-direction: column; gap: 6px; }
+.login form, #password-form { gap: 12px; }
+.field { color: var(--muted); font-size: 14px; }
+.password-field { position: relative; display: block; }
+.password-field input, .login input, #password-form input {
+  width: 100%;
+  background: #0b1820;
+  border: 1px solid #3a505a;
+  border-radius: 10px;
+  color: var(--text);
+  padding: 11px 12px;
+}
+.password-field input { padding-right: 46px; }
+.login .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #d5e4e8;
+  display: grid;
+  place-items: center;
+}
+.login .password-toggle svg {
+  width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
+}
+.login .password-toggle .eye-closed { display: none; }
+.login .password-toggle[aria-pressed="true"] .eye-open { display: none; }
+.login .password-toggle[aria-pressed="true"] .eye-closed { display: block; }
+.login button[type="submit"], #logout, #password-form button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 17px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #0e3028;
+}
+.error { color: #ffb4b4; margin: 0; }
+.status { margin: 0; color: var(--accent); }
+.card-who { margin: 0 0 12px; font-weight: 700; }
+.card-side { margin: 0 0 14px; }
+.card-side figcaption { color: var(--muted); font-size: 13px; margin-bottom: 6px; }
+.card-side img { width: 100%; height: auto; display: block; border-radius: 12px; background: #041018; }
+.password-change { margin: 8px 0 14px; }
+.password-change summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+#password-form { margin-top: 10px; }
+#logout { width: 100%; }

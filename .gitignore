@@ -3,3 +3,4 @@ server/data/manage-password.txt
 server/data/admin-password.txt
 server/data/photos/*
 server/data/exports/*
+server/data/residents-passwords.json
