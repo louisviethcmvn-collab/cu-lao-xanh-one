@@ -1,0 +1,13 @@
+{
+  "name": "clx-one-manage",
+  "private": true,
+  "description": "Local review server for CLX ONE declarations, management login, and daily Excel/PDF export.",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "exceljs": "^4.4.0",
+    "pdfkit": "^0.15.2"
+  }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin VDTI — Quản lý khai báo</title>
+    <link rel="stylesheet" href="/manage/styles.css" />
+    <style>
+      .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+      .row-actions button.danger { background: #9b3a3a; border-color: #9b3a3a; }
+      .edit-form { display: grid; gap: 8px; margin-top: 10px; }
+      .edit-form .pair { display: grid; gap: 8px; grid-template-columns: 1fr 1fr; }
+      @media (max-width: 640px) { .edit-form .pair { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main id="login" class="card hidden">
+      <div class="brand">
+        <img src="/admin/nhon_chau_logo.png" alt="Nhơn Châu" width="72" height="72" />
+        <div>
+          <h1>Admin VDTI</h1>
+          <p>Quyền cao nhất · Nhơn Châu</p>
+        </div>
+      </div>
+      <p>Đăng nhập admin VDTI để xem báo cáo và sửa hoặc xóa khai báo. Dữ liệu căn cước và hộ chiếu không công khai.</p>
+      <form id="login-form">
+        <label>
+          Mật khẩu admin VDTI
+          <input id="password" type="password" autocomplete="current-password" />
+        </label>
+        <button type="submit">Đăng nhập</button>
+        <p id="login-error" class="error" hidden>Không đăng nhập được.</p>
+      </form>
+    </main>
+
+    <main id="app" class="hidden">
+      <header>
+        <div class="brand">
+          <img src="/admin/nhon_chau_logo.png" alt="Nhơn Châu" width="52" height="52" />
+          <div>
+            <h1>Admin VDTI</h1>
+            <p>Chỉ tài khoản này được sửa hoặc xóa khai báo. Biên phòng chỉ xem báo cáo.</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="theme" type="button">Sáng</button>
+          <button id="logout" type="button">Đăng xuất</button>
+        </div>
+      </header>
+
+      <section class="toolbar" id="filters">
+        <label>
+          Kỳ thống kê
+          <select id="period">
+            <option value="day">Ngày</option>
+            <option value="range">Từ ngày đến ngày</option>
+            <option value="week">Tuần</option>
+            <option value="month">Tháng</option>
+            <option value="year">Năm</option>
+          </select>
+        </label>
+        <label id="day-field">
+          Ngày
+          <input id="day" type="date" />
+        </label>
+        <label id="from-field" class="hidden">
+          Từ ngày
+          <input id="from" type="date" />
+        </label>
+        <label id="to-field" class="hidden">
+          Đến ngày
+          <input id="to" type="date" />
+        </label>
+        <label id="week-field" class="hidden">
+          Tuần
+          <input id="week" type="week" />
+        </label>
+        <label id="month-field" class="hidden">
+          Tháng
+          <input id="month" type="month" />
+        </label>
+        <label id="year-field" class="hidden">
+          Năm
+          <input id="year" type="number" min="2020" max="2100" />
+        </label>
+        <button id="apply" type="button">Xem</button>
+        <a id="excel" class="button" href="#" download>Xuất Excel</a>
+        <a id="pdf" class="button" href="#" download>Xuất PDF</a>
+      </section>
+      <p id="filter-error" class="error" hidden>Khoảng ngày không hợp lệ.</p>
+
+      <section id="chart" class="stats"></section>
+      <section id="stats" class="stats"></section>
+      <section id="forecast" class="stats"></section>
+      <section id="list"></section>
+    </main>
+    <script src="/admin/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+@font-face {
+  font-family: Inter;
+  src: url('/assets/assets/fonts/Inter-Regular.ttf') format('truetype');
+  font-weight: 400;
+}
+:root {
+  color-scheme: dark;
+  font-family: Inter, sans-serif;
+  background: #07141b;
+  color: #f3f7f8;
+  --card: #12202a;
+  --line: #2c4a58;
+  --muted: #b7c6ce;
+  --chip: #1a3340;
+  --field: #0d1b24;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  background: #f4fbfa;
+  color: #08333e;
+  --card: #ffffff;
+  --line: #c5e4e4;
+  --muted: #3d6a74;
+  --chip: #e5f6f6;
+  --field: #ffffff;
+}
+body { margin: 0; }
+main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
+.hidden { display: none !important; }
+.card, header, .toolbar, .stats, article {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+.header-actions { display: flex; gap: 8px; flex: 0 0 auto; }
+.brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.brand img { width: 52px; height: 52px; object-fit: contain; flex: 0 0 auto; }
+#login .brand { margin-bottom: 14px; }
+#login .brand img { width: 72px; height: 72px; }
+.brand h1, .brand p { overflow-wrap: anywhere; }
+.card { padding: 18px; margin-top: 12vh; }
+header, .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px; margin-bottom: 12px; }
+.toolbar { flex-wrap: wrap; justify-content: flex-start; }
+.toolbar label { min-width: 140px; }
+#filter-error { margin: -4px 0 12px; }
+@media (max-width: 640px) {
+  header { flex-wrap: wrap; }
+  .header-actions { width: 100%; justify-content: flex-end; }
+}
+h1 { margin: 0 0 4px; font-size: 20px; }
+p { margin: 0; color: var(--muted); }
+label { display: grid; gap: 6px; font-size: 13px; }
+input, select, button, .button {
+  font: inherit;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: inherit;
+  padding: 10px 12px;
+}
+button, .button { background: #14919b; border-color: #14919b; color: white; text-decoration: none; cursor: pointer; }
+.error { color: #f0a8a4; margin-top: 8px; }
+.stats { padding: 14px; margin-bottom: 12px; display: grid; gap: 10px; }
+.stats h2 { margin: 0; font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--chip); border-radius: 999px; padding: 6px 10px; font-size: 13px; }
+.bar { display: grid; gap: 4px; font-size: 13px; }
+.bar i { display: block; height: 10px; border-radius: 999px; background: #14919b; }
+.chart-legend { display: flex; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: 13px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.swatch.real { background: #14919b; }
+.swatch.sample { background: #c4923a; }
+.chart-plot { display: flex; align-items: flex-end; gap: 4px; min-height: 160px; overflow-x: auto; padding-top: 8px; }
+.chart-col { flex: 1 0 18px; display: grid; justify-items: center; gap: 4px; min-width: 18px; }
+.chart-bars { display: flex; align-items: flex-end; gap: 2px; height: 140px; }
+.chart-bars i { display: block; width: 8px; border-radius: 3px 3px 0 0; }
+.chart-bars .real { background: #14919b; }
+.chart-bars .sample { background: #c4923a; }
+.chart-col span { color: var(--muted); font-size: 10px; writing-mode: vertical-rl; transform: rotate(180deg); max-height: 52px; }
+.chart-col b { font-size: 11px; font-weight: 600; }
+.chart-block + .chart-block { margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--line); }
+.related { display: grid; gap: 6px; font-size: 13px; }
+.source { color: var(--muted); font-size: 12px; line-height: 1.4; }
+article { padding: 12px; margin-bottom: 10px; }
+article h2 { margin: 0 0 6px; font-size: 16px; }
+.meta { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.photos { display: flex; gap: 8px; margin-top: 8px; }
+.photos img { width: 46%; max-height: 140px; object-fit: contain; background: var(--field); border-radius: 10px; }
+.sample { color: #f0d48a; font-size: 12px; font-weight: 600; }
+:root[data-theme='light'] .sample { color: #8a5a00; }
+:root[data-theme='light'] .error { color: #9b2c2c; }

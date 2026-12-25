@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trợ lý Cù Lao Xanh</title>
+  <style>
+    html, body {
+      margin: 0;
+      height: 100%;
+      overflow: hidden;
+      background: #0b1c26;
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+    model-viewer {
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      --poster-color: transparent;
+      touch-action: none;
+    }
+  </style>
+  <script type="module" src="model-viewer.min.js"></script>
+</head>
+<body>
+  <model-viewer
+    id="robot"
+    src="assistant.glb"
+    alt="Robot trợ lý Holitech"
+    animation-name="idle_hover"
+    autoplay
+    camera-controls
+    touch-action="none"
+    interaction-prompt="none"
+    shadow-intensity="0.45"
+    exposure="1.05"
+    camera-orbit="18deg 72deg 108%"
+    min-camera-orbit="auto 0deg auto"
+    max-camera-orbit="auto 180deg auto"
+    field-of-view="28deg">
+  </model-viewer>
+  <script>
+    const theme = new URLSearchParams(location.search).get('theme');
+    document.body.style.background = theme === 'light' ? '#e7f6f5' : '#0b1c26';
+    const viewer = document.getElementById('robot');
+    const playIdle = () => {
+      viewer.animationName = 'idle_hover';
+      viewer.play();
+    };
+    viewer.addEventListener('load', playIdle);
+  </script>
+</body>
+</html>
