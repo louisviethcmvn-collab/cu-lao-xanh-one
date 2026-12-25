@@ -89,6 +89,35 @@ header {
 .login-copy { margin: 16px 0; }
 .login form, .field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .login label, .field label { font-size: 14px; color: var(--muted); }
+.password-field { position: relative; display: block; }
+.password-field input { padding-right: 46px; }
+.login .password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 4px;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #d5e4e8;
+  display: grid;
+  place-items: center;
+}
+.login .password-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.login .password-toggle .eye-closed { display: none; }
+.login .password-toggle[aria-pressed="true"] .eye-open { display: none; }
+.login .password-toggle[aria-pressed="true"] .eye-closed { display: block; }
 .login button, .primary, a.primary {
   border: 0;
   border-radius: 12px;

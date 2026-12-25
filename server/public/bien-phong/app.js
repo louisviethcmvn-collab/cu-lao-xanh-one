@@ -432,6 +432,21 @@ async function loadApp() {
   showTab('home');
 }
 
+const passwordInput = document.getElementById('password');
+const passwordToggle = document.getElementById('password-toggle');
+
+function setPasswordVisible(visible) {
+  passwordInput.type = visible ? 'text' : 'password';
+  passwordToggle.setAttribute('aria-pressed', visible ? 'true' : 'false');
+  passwordToggle.setAttribute('aria-label', visible ? 'Ẩn mật khẩu' : 'Hiện mật khẩu');
+  passwordToggle.querySelector('.eye-open').hidden = visible;
+  passwordToggle.querySelector('.eye-closed').hidden = !visible;
+}
+
+passwordToggle.addEventListener('click', () => {
+  setPasswordVisible(passwordInput.type === 'password');
+});
+
 document.getElementById('login-form').addEventListener('submit', async (event) => {
   event.preventDefault();
   const error = document.getElementById('login-error');
@@ -440,9 +455,10 @@ document.getElementById('login-form').addEventListener('submit', async (event) =
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ password: document.getElementById('password').value }),
+    body: JSON.stringify({ password: passwordInput.value }),
   });
-  document.getElementById('password').value = '';
+  passwordInput.value = '';
+  setPasswordVisible(false);
   if (!response.ok) {
     error.hidden = false;
     return;
