@@ -41,7 +41,7 @@ main { max-width: 980px; margin: 0 auto; padding: 20px 16px 40px; }
 .card { padding: 18px; margin-top: 12vh; }
 header, .toolbar { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 14px; margin-bottom: 12px; }
 .toolbar { flex-wrap: wrap; justify-content: flex-start; }
-.toolbar label { min-width: 140px; }
+.toolbar label { min-width: 0; max-width: 100%; flex: 1 1 140px; }
 #filter-error { margin: -4px 0 12px; }
 @media (max-width: 640px) {
   header { flex-wrap: wrap; }
@@ -57,6 +57,22 @@ input, select, button, .button {
   background: var(--field);
   color: inherit;
   padding: 10px 12px;
+}
+input[type="date"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 44px;
+}
+input[type="date"]::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
+  min-height: 1.2em;
+  line-height: 1.2em;
 }
 button, .button { background: #14919b; border-color: #14919b; color: white; text-decoration: none; cursor: pointer; }
 .error { color: #f0a8a4; margin-top: 8px; }
