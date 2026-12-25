@@ -10,9 +10,24 @@
   --blue: #82b8ff;
 }
 * { box-sizing: border-box; }
-html { background: #081119; scroll-padding-bottom: 176px; }
+html {
+  background: #081119;
+  scroll-padding-bottom: 176px;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
 body {
   margin: 0;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
   background: #081119;
   color: var(--text);
   font: 16px/1.45 system-ui, -apple-system, sans-serif;
@@ -25,9 +40,11 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 .hidden { display: none !important; }
 .shell {
-  max-width: 480px;
+  width: 100%;
+  max-width: min(480px, 100%);
   min-height: 100dvh;
   margin: auto;
+  overflow-x: hidden;
   background: var(--bg);
   padding: 0 16px calc(176px + env(safe-area-inset-bottom, 0px));
   box-shadow: 0 0 70px #0005;
@@ -78,9 +95,11 @@ header {
   padding: 0;
 }
 .login {
+  width: min(480px, calc(100% - 24px));
   max-width: 480px;
   margin: 12vh auto 0;
   padding: 22px 18px;
+  overflow-x: hidden;
   background: var(--panel);
   border: 1px solid var(--line);
   border-radius: 20px;

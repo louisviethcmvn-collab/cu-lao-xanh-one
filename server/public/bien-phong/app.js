@@ -2,6 +2,16 @@ const loginView = document.getElementById('login');
 const appView = document.getElementById('app');
 const tabbar = document.getElementById('tabbar');
 
+function blockZoomGesture(event) {
+  event.preventDefault();
+}
+document.addEventListener('gesturestart', blockZoomGesture, { passive: false });
+document.addEventListener('gesturechange', blockZoomGesture, { passive: false });
+document.addEventListener('gestureend', blockZoomGesture, { passive: false });
+document.addEventListener('touchmove', (event) => {
+  if (event.touches.length > 1) event.preventDefault();
+}, { passive: false });
+
 function show(loggedIn) {
   loginView.classList.toggle('hidden', loggedIn);
   appView.classList.toggle('hidden', !loggedIn);
