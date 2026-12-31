@@ -610,6 +610,34 @@ function publicRecord(row, photoBase = '/api/manage/photo') {
   };
 }
 
+
+function congAnTourists() {
+  return realOnly(readIndex())
+    .map((row) => {
+      const stay = stayFields(row.id);
+      return {
+        id: row.id,
+        documentType: row.documentType,
+        fullName: row.fullName,
+        idNumber: row.idNumber,
+        dateOfBirth: row.dateOfBirth,
+        gender: row.gender,
+        province: row.province || '',
+        nationality: row.nationality || '',
+        phone: row.phone,
+        address: row.address || '',
+        arrival: row.arrival,
+        departure: row.departure,
+        stayDays: row.stayDays,
+        savedAt: row.savedAt,
+        receivedAt: row.receivedAt || row.savedAt,
+        age: row.age == null ? ageFromBirth(row.dateOfBirth, dayOf(row.savedAt)) : row.age,
+        ...stay,
+      };
+    })
+    .sort((a, b) => String(b.receivedAt || '').localeCompare(String(a.receivedAt || '')));
+}
+
 function realOnly(rows) {
   return rows.filter((row) => !isSample(row));
 }
@@ -1927,7 +1955,8 @@ async function handle(req, res) {
         ...row,
         photoUrls: row.photos.map((_, index) => `/api/cong-an/report-photo/${row.id}/${index}`),
       }));
-      return json(res, 200, { ok: true, now: new Date().toISOString(), today: saigonParts().day, stays, reports, statuses: congAn.STATUSES });
+      const tourists = congAnTourists();
+      return json(res, 200, { ok: true, now: new Date().toISOString(), today: saigonParts().day, stays, reports, tourists, statuses: congAn.STATUSES });
     }
     const caPhoto = pathname.match(/^\/api\/cong-an\/report-photo\/([a-z0-9-]+)\/(\d+)$/);
     if (req.method === 'GET' && caPhoto) {
@@ -1954,19 +1983,23 @@ async function handle(req, res) {
         ...row,
         photoUrls: row.photos.map((_, index) => `/api/cong-an/report-photo/${row.id}/${index}`),
       }));
+      const tourists = congAnTourists().filter((row) => {
+        const d = dayOf(row.receivedAt || row.savedAt);
+        return d >= period.from && d <= period.to;
+      });
       if (pathname === '/api/cong-an/report') {
-        return json(res, 200, { ok: true, period, query: periodQuery(period), counts: congAn.counts(stays, reports), stays, reports });
+        return json(res, 200, { ok: true, period, query: periodQuery(period), counts: congAn.counts(stays, reports, tourists), stays, reports, tourists });
       }
       const whenLabel = (iso) => { const t = submittedLabel(iso).split(' '); return `${t[1]} ${dmyText(t[0])}`; };
       if (pathname.endsWith('.xlsx')) {
-        const buffer = Buffer.from(await congAn.buildExcel({ period, stays, reports, whenLabel, logo: LOGO }));
+        const buffer = Buffer.from(await congAn.buildExcel({ period, stays, reports, tourists, whenLabel, logo: LOGO }));
         return send(res, 200, buffer, {
           'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
           'content-disposition': `attachment; filename="cong-an-xa-${period.file}.xlsx"`,
         });
       }
       const buffer = await congAn.buildPdf({
-        period, stays, reports, whenLabel, logo: LOGO, fontRegular: FONT, fontSemi: FONT_SEMI,
+        period, stays, reports, tourists, whenLabel, logo: LOGO, fontRegular: FONT, fontSemi: FONT_SEMI,
         photoPath: (id, index) => { const f = householdServices.reportPhotoPath(id, index); return f ? f.file : null; },
       });
       return send(res, 200, buffer, {

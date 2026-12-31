@@ -9,7 +9,10 @@ let knownStays = null;
 let knownReports = null;
 const newStays = new Set();
 const newReports = new Set();
-let latest = { stays: [], reports: [], today: '' };
+let latest = { stays: [], reports: [], tourists: [], today: '' };
+let knownTourists = null;
+const newTourists = new Set();
+let kindFilter = 'all';
 let kind = 'day';
 
 function esc(value) {
@@ -86,6 +89,37 @@ function stayCard(row, isNew) {
     </article>`;
 }
 
+function touristStayLabel(row) {
+  if (row.departedAt) return 'Đã rời đảo' + (row.departureLabel ? ' · ' + row.departureLabel : '');
+  if (row.arrivedAt || row.checkedIn) return 'Đã vào đảo' + ((row.arrivalLabel || row.checkedInLabel) ? ' · ' + (row.arrivalLabel || row.checkedInLabel) : '');
+  return 'Chưa ghi giờ vào';
+}
+
+function touristCard(row, isNew) {
+  const doc = row.documentType === 'passport' ? 'Hộ chiếu' : 'CCCD';
+  const origin = row.documentType === 'passport' ? (row.nationality || '') : (row.province || row.nationality || '');
+  return `<article class="household-item${isNew ? ' is-new' : ''}" data-id="${esc(row.id)}">
+      <div class="guest-line">
+        <div class="guest-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div>
+        <div class="guest-info">
+          <h3>${esc(row.fullName)}${isNew ? '<span class="new-badge">MỚI</span>' : ''}</h3>
+          <p>Mã khai báo: <b>${esc(row.id)}</b></p>
+        </div>
+      </div>
+      <div class="stay-grid">
+        <div class="wide"><small>${doc}</small><b>${esc(row.idNumber)}</b></div>
+        <div><small>Ngày sinh</small><b>${day(row.dateOfBirth)} · ${esc(row.gender)}</b></div>
+        <div><small>${row.documentType === 'passport' ? 'Quốc tịch' : 'Tỉnh/thành'}</small><b>${esc(origin)}</b></div>
+        <div><small>Điện thoại</small><b>${esc(row.phone)}</b></div>
+        <div class="wide"><small>Địa chỉ</small><b>${esc(row.address)}</b></div>
+        <div><small>Ngày đến</small><b>${day(row.arrival)}</b></div>
+        <div><small>Ngày rời</small><b>${day(row.departure)}</b></div>
+      </div>
+      <div class="ca-meta"><span class="status">${esc(touristStayLabel(row))}</span></div>
+      <div class="ca-time">Nhận lúc ${when(row.receivedAt || row.savedAt)}</div>
+    </article>`;
+}
+
 function reportCard(row, isNew, editable) {
   const photos = row.photoUrls || [];
   return `<article class="household-item report-card${isNew ? ' is-new' : ''}" data-id="${esc(row.id)}">
@@ -102,8 +136,13 @@ function reportCard(row, isNew, editable) {
 function renderLive() {
   const staysBox = document.getElementById('live-stays');
   const reportsBox = document.getElementById('live-reports');
+  const touristsBox = document.getElementById('live-tourists');
   const stays = latest.stays;
   const reports = latest.reports;
+  const tourists = latest.tourists || [];
+  touristsBox.innerHTML = tourists.length ? tourists.map((row) => touristCard(row, newTourists.has(row.id))).join('') : '<p class="empty">Chưa có khai báo khách du lịch.</p>';
+  document.getElementById('live-tourists-count').textContent = String(tourists.length);
+  document.getElementById('live-tourists-today').textContent = String(tourists.filter((r) => saigonDay(r.receivedAt || r.savedAt) === latest.today).length);
   staysBox.innerHTML = stays.length ? stays.map((row) => stayCard(row, newStays.has(row.id))).join('') : '<p class="empty">Chưa có khai báo lưu trú từ chủ hộ.</p>';
   reportsBox.innerHTML = reports.length ? reports.map((row) => reportCard(row, newReports.has(row.id), true)).join('') : '<p class="empty">Chưa có phản ánh hiện trường từ chủ hộ.</p>';
 
@@ -130,6 +169,7 @@ async function poll() {
     const data = await response.json();
     const stays = data.stays || [];
     const reports = data.reports || [];
+    const tourists = data.tourists || [];
     const messages = [];
     if (knownStays) {
       const fresh = stays.filter((r) => !knownStays.has(r.id));
@@ -141,11 +181,17 @@ async function poll() {
       fresh.forEach((r) => newReports.add(r.id));
       if (fresh.length) messages.push(`${fresh.length} phản ánh hiện trường mới`);
     }
+    if (knownTourists) {
+      const fresh = tourists.filter((r) => !knownTourists.has(r.id));
+      fresh.forEach((r) => newTourists.add(r.id));
+      if (fresh.length) messages.push(`${fresh.length} khai báo khách du lịch mới`);
+    }
     knownStays = new Set(stays.map((r) => r.id));
     knownReports = new Set(reports.map((r) => r.id));
-    latest = { stays, reports, today: data.today };
+    knownTourists = new Set(tourists.map((r) => r.id));
+    latest = { stays, reports, tourists, today: data.today };
     renderLive();
-    if (messages.length) toast('Có ' + messages.join(' và ') + ' từ chủ hộ');
+    if (messages.length) toast('Có ' + messages.join(' và '));
     document.getElementById('live-dot').classList.remove('off');
     document.getElementById('live-text').textContent = 'Tự cập nhật mỗi 4 giây';
     document.getElementById('live-updated').textContent = 'Lần kiểm tra cuối ' + new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Saigon', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
@@ -181,9 +227,9 @@ function showTab(name) {
   document.getElementById('view-live').classList.toggle('hidden', isReport);
   document.getElementById('view-report').classList.toggle('hidden', !isReport);
   document.getElementById('view-live').dataset.filter = name === 'stays' || name === 'reports' ? name : 'all';
-  document.getElementById('live-stays-section').classList.toggle('hidden', name === 'reports');
-  document.getElementById('live-reports-section').classList.toggle('hidden', name === 'stays');
-  document.getElementById('filter-title').textContent = name === 'stays' ? 'Khai báo lưu trú' : name === 'reports' ? 'Phản ánh hiện trường' : '';
+  if (name === 'stays' || name === 'reports') kindFilter = name;
+  else if (name === 'live') kindFilter = 'all';
+  applyKindFilter();
   document.querySelectorAll('#tabbar [data-tab]').forEach((b) => {
     b.classList.toggle('active', b.dataset.tab === name);
     if (b.dataset.tab === name) b.setAttribute('aria-current', 'page');
@@ -192,7 +238,21 @@ function showTab(name) {
   window.scrollTo(0, 0);
   if (isReport) loadReport().catch(() => {});
 }
+function applyKindFilter() {
+  const name = kindFilter;
+  document.getElementById('live-tourists-section').classList.toggle('hidden', name === 'stays' || name === 'reports');
+  document.getElementById('live-stays-section').classList.toggle('hidden', name === 'reports' || name === 'tourists');
+  document.getElementById('live-reports-section').classList.toggle('hidden', name === 'stays' || name === 'tourists');
+  document.getElementById('filter-title').textContent = name === 'stays' ? 'Khai báo lưu trú' : name === 'reports' ? 'Phản ánh hiện trường' : name === 'tourists' ? 'Khách du lịch' : '';
+  document.querySelectorAll('[data-kind-filter]').forEach((b) => b.classList.toggle('active', b.dataset.kindFilter === name));
+}
 document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
+document.querySelectorAll('[data-kind-filter]').forEach((b) => b.addEventListener('click', () => {
+  kindFilter = b.dataset.kindFilter;
+  document.getElementById('view-live').classList.remove('hidden');
+  document.getElementById('view-report').classList.add('hidden');
+  applyKindFilter();
+}));
 
 function periodQuery() {
   const q = new URLSearchParams({ period: kind });
@@ -218,6 +278,7 @@ async function loadReport() {
   label.textContent = periodLabel(data.period) + ' · theo thời điểm chủ hộ gửi';
   const c = data.counts;
   document.getElementById('report-counts').innerHTML = `
+    <div class="stat main"><div class="stat-label">Khách du lịch</div><div class="num accent" id="count-tourists">${esc(c.tourists || 0)}</div></div>
     <div class="stat main"><div class="stat-label">Khai báo lưu trú</div><div class="num accent" id="count-stays">${esc(c.stays)}</div></div>
     <div class="stat"><div class="stat-label">Phản ánh hiện trường</div><div class="num gold" id="count-reports">${esc(c.reports)}</div></div>
     <div class="stat"><div class="stat-label">Số hộ có gửi</div><div class="num blue">${esc(c.households)}</div></div>`;
@@ -236,6 +297,25 @@ async function loadReport() {
     </div></div>`;
   document.getElementById('excel').href = '/api/cong-an/export.xlsx?' + query;
   document.getElementById('pdf').href = '/api/cong-an/export.pdf?' + query;
+  const tourists = data.tourists || [];
+  const originRows = Object.entries(c.byOrigin || {}).sort((a, b) => b[1] - a[1]);
+  const touristTotal = Number(c.tourists) || 0;
+  const tbar = (label, value) => {
+    const n = Number(value) || 0;
+    const pct = touristTotal ? Math.min(100, Math.max(0, n / touristTotal * 100)) : 0;
+    return `<div class="age-row"><span>${esc(label)}</span><b>${esc(value || 0)}</b><div class="bar"><span style="width:${pct}%;background:var(--accent)"></span></div></div>`;
+  };
+  document.getElementById('report-breakdown').innerHTML += `
+    <div class="chart-block"><h3>Khách du lịch theo tỉnh / quốc tịch</h3><div class="age">
+      ${originRows.length ? originRows.map(([k, v]) => tbar(k, v)).join('') : '<p class="empty">Không có khách du lịch trong kỳ này.</p>'}
+    </div></div>
+    <div class="chart-block"><h3>Khách du lịch theo giới tính</h3><div class="age">
+      ${tbar('Nam', (c.byGender || {}).Nam)}${tbar('Nữ', (c.byGender || {}).Nữ)}
+    </div></div>
+    <div class="chart-block"><h3>Khách du lịch theo độ tuổi</h3><div class="age">
+      ${Object.entries(c.byAge || {}).map(([k, v]) => tbar(k, v)).join('')}
+    </div></div>`;
+  document.getElementById('report-tourists').innerHTML = tourists.length ? `<div class="household-list">${tourists.map((row) => touristCard(row, false)).join('')}</div>` : '<p class="empty">Không có khai báo khách du lịch trong kỳ này.</p>';
   const stays = data.stays || [];
   document.getElementById('report-stays').innerHTML = stays.length ? `<div class="household-list">${stays.map((row) => stayCard(row, false)).join('')}</div>` : '<p class="empty">Không có khai báo lưu trú trong kỳ này.</p>';
   const reports = data.reports || [];
@@ -259,8 +339,10 @@ async function loadApp() {
   document.getElementById('p-year').value = today.slice(0, 4);
   knownStays = null;
   knownReports = null;
+  knownTourists = null;
   newStays.clear();
   newReports.clear();
+  newTourists.clear();
   show(true);
   showTab('live');
   startPolling();

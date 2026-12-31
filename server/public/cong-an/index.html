@@ -84,6 +84,12 @@
           </div>
 
           <div class="section-title live-filter-title"><h2 id="filter-title"></h2></div>
+          <div class="ca-kind-filters" role="tablist" aria-label="Lọc loại thông tin" style="display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px">
+            <button type="button" class="scan-tool active" data-kind-filter="all">Tất cả</button>
+            <button type="button" class="scan-tool" data-kind-filter="tourists">Khách du lịch</button>
+            <button type="button" class="scan-tool" data-kind-filter="stays">Lưu trú chủ hộ</button>
+            <button type="button" class="scan-tool" data-kind-filter="reports">Phản ánh</button>
+          </div>
 
           <div class="stats live-summary">
             <div class="stat main">
@@ -102,12 +108,27 @@
               <div class="sub">Phản ánh Mới, Đang xử lý</div>
             </div>
             <div class="stat">
+              <div class="stat-label"><i class="dot"></i>Khách du lịch hôm nay</div>
+              <div class="num accent" id="live-tourists-today">0</div>
+              <div class="sub">Khai báo khách đến đảo</div>
+            </div>
+            <div class="stat">
               <div class="stat-label"><i class="dot blue-dot"></i>Đã xử lý</div>
               <div class="num blue" id="live-reports-done">0</div>
               <div class="sub">Phản ánh đã hoàn tất</div>
             </div>
           </div>
 
+          <section id="live-tourists-section" class="card stats-block">
+            <div class="card-head">
+              <div>
+                <h3>Khách du lịch</h3>
+                <div class="small">Khai báo khách gửi từ ứng dụng Cù Lao Xanh ONE</div>
+              </div>
+              <span class="chip" id="live-tourists-count">0</span>
+            </div>
+            <div id="live-tourists" class="household-list"></div>
+          </section>
           <section id="live-stays-section" class="card stats-block">
             <div class="card-head">
               <div>
@@ -162,6 +183,10 @@
               </div>
             </div>
           </article>
+          <section class="card stats-block">
+            <div class="card-head"><div><h3>Khách du lịch</h3><div class="small">Khai báo khách trong kỳ đã chọn</div></div></div>
+            <div id="report-tourists"></div>
+          </section>
           <section class="card stats-block">
             <div class="card-head"><div><h3>Khai báo lưu trú</h3><div class="small">Danh sách trong kỳ đã chọn</div></div></div>
             <div id="report-stays"></div>

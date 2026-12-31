@@ -53,7 +53,51 @@ function docLabel(row) {
   return row.documentType === 'passport' ? 'Hộ chiếu ' + row.idNumber + (row.nationality ? ' (' + row.nationality + ')' : '') : 'CCCD ' + row.idNumber;
 }
 
-function counts(stays, reports) {
+
+const TOURIST_AGE_GROUPS = ['Dưới 16', '16–25', '26–40', '41–60', 'Trên 60', 'Chưa rõ'];
+
+function touristAgeGroup(age) {
+  if (age == null || !Number.isFinite(Number(age))) return 'Chưa rõ';
+  const n = Number(age);
+  if (n < 16) return 'Dưới 16';
+  if (n <= 25) return '16–25';
+  if (n <= 40) return '26–40';
+  if (n <= 60) return '41–60';
+  return 'Trên 60';
+}
+
+function touristOrigin(row) {
+  if (row.documentType === 'passport') return row.nationality || 'Chưa rõ';
+  return row.province || row.nationality || 'Chưa rõ';
+}
+
+function touristCounts(tourists) {
+  const byOrigin = {};
+  const byGender = { Nam: 0, Nữ: 0 };
+  const byAge = {};
+  for (const row of tourists || []) {
+    const origin = touristOrigin(row);
+    byOrigin[origin] = (byOrigin[origin] || 0) + 1;
+    if (row.gender === 'Nam' || row.gender === 'Nữ') byGender[row.gender] += 1;
+    const band = touristAgeGroup(row.age);
+    byAge[band] = (byAge[band] || 0) + 1;
+  }
+  const ages = {};
+  for (const label of TOURIST_AGE_GROUPS) {
+    if (label === 'Dưới 16' || label === 'Chưa rõ') {
+      if (byAge[label]) ages[label] = byAge[label];
+    } else ages[label] = byAge[label] || 0;
+  }
+  return { tourists: (tourists || []).length, byOrigin, byGender, byAge: ages };
+}
+
+function touristStayText(row) {
+  if (row.departedAt) return 'Đã rời đảo' + (row.departureLabel ? ' · ' + row.departureLabel : '');
+  if (row.arrivedAt || row.checkedIn) return 'Đã vào đảo' + ((row.arrivalLabel || row.checkedInLabel) ? ' · ' + (row.arrivalLabel || row.checkedInLabel) : '');
+  return 'Chưa ghi giờ vào';
+}
+
+function counts(stays, reports, tourists = []) {
   const byCategory = {};
   const byStatus = {};
   for (const r of reports) {
@@ -67,10 +111,11 @@ function counts(stays, reports) {
     households: households.size,
     byCategory,
     byStatus,
+    ...touristCounts(tourists),
   };
 }
 
-async function buildExcel({ period, stays, reports, whenLabel, logo }) {
+async function buildExcel({ period, stays, reports, tourists = [], whenLabel, logo }) {
   const book = new ExcelJS.Workbook();
   book.creator = 'CLX ONE';
   const header = (sheet, title, lastCol) => {
@@ -101,13 +146,20 @@ async function buildExcel({ period, stays, reports, whenLabel, logo }) {
     row.alignment = { vertical: 'middle', wrapText: true };
   };
 
-  const c = counts(stays, reports);
+  const c = counts(stays, reports, tourists);
   const sum = book.addWorksheet('Tong hop');
   sum.columns = [{ width: 34 }, { width: 14 }];
   sum.addRow(['Chỉ tiêu', 'Số lượng']);
   sum.addRow(['Khai báo lưu trú', c.stays]);
   sum.addRow(['Phản ánh hiện trường', c.reports]);
   sum.addRow(['Số hộ có gửi thông tin', c.households]);
+  sum.addRow(['Khách du lịch', c.tourists]);
+  sum.addRow(['Khách du lịch · Nam', c.byGender.Nam || 0]);
+  sum.addRow(['Khách du lịch · Nữ', c.byGender.Nữ || 0]);
+  for (const [label, value] of Object.entries(c.byAge || {})) sum.addRow(['Khách du lịch · tuổi ' + label, value]);
+  for (const [label, value] of Object.entries(c.byOrigin || {}).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'vi'))) {
+    sum.addRow(['Khách du lịch · ' + label, value]);
+  }
   for (const cat of ['Tai nạn', 'Trộm cắp', 'Vệ sinh', 'Khác']) sum.addRow(['Phản ánh · ' + cat, c.byCategory[cat] || 0]);
   for (const st of STATUSES) sum.addRow(['Phản ánh · ' + st, c.byStatus[st] || 0]);
   header(sum, 'Báo cáo tổng hợp', 'D');
@@ -160,13 +212,49 @@ async function buildExcel({ period, stays, reports, whenLabel, logo }) {
   }
   header(s2, 'Phản ánh hiện trường của chủ hộ', 'I');
   styleHead(s2);
-  for (const sheet of [sum, s1, s2]) {
+
+  const s3 = book.addWorksheet('Khach du lich');
+  s3.columns = [
+    { header: 'Thời điểm nhận', key: 'received', width: 17 },
+    { header: 'Mã khai báo', key: 'id', width: 18 },
+    { header: 'Họ và tên', key: 'name', width: 24 },
+    { header: 'Giấy tờ', key: 'doc', width: 24 },
+    { header: 'Ngày sinh', key: 'birth', width: 12 },
+    { header: 'Tuổi', key: 'age', width: 8 },
+    { header: 'Giới tính', key: 'gender', width: 9 },
+    { header: 'Tỉnh / quốc tịch', key: 'origin', width: 22 },
+    { header: 'Điện thoại', key: 'phone', width: 13 },
+    { header: 'Địa chỉ', key: 'address', width: 28 },
+    { header: 'Ngày đến', key: 'arrival', width: 12 },
+    { header: 'Ngày rời', key: 'departure', width: 12 },
+    { header: 'Vào / ra đảo', key: 'stay', width: 28 },
+  ];
+  for (const r of tourists) {
+    s3.addRow({
+      received: whenLabel(r.receivedAt || r.savedAt),
+      id: r.id,
+      name: r.fullName,
+      doc: docLabel(r),
+      birth: dmy(r.dateOfBirth),
+      age: r.age == null ? '' : r.age,
+      gender: r.gender,
+      origin: touristOrigin(r),
+      phone: r.phone,
+      address: r.address || '',
+      arrival: dmy(r.arrival),
+      departure: dmy(r.departure),
+      stay: touristStayText(r),
+    });
+  }
+  header(s3, 'Khai báo khách du lịch', 'M');
+  styleHead(s3);
+  for (const sheet of [sum, s1, s2, s3]) {
     sheet.eachRow((row, n) => { if (n > 4) row.alignment = { vertical: 'middle', wrapText: true }; });
   }
   return book.xlsx.writeBuffer();
 }
 
-function buildPdf({ period, stays, reports, whenLabel, logo, fontRegular, fontSemi, photoPath }) {
+function buildPdf({ period, stays, reports, tourists = [], whenLabel, logo, fontRegular, fontSemi, photoPath }) {
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({ size: 'A4', layout: 'landscape', margin: 32, bufferPages: true });
     const chunks = [];
@@ -231,7 +319,7 @@ function buildPdf({ period, stays, reports, whenLabel, logo, fontRegular, fontSe
     };
 
     head('Báo cáo lưu trú và phản ánh hiện trường');
-    const c = counts(stays, reports);
+    const c = counts(stays, reports, tourists);
     const boxes = [
       ['Khai báo lưu trú', c.stays],
       ['Phản ánh hiện trường', c.reports],
@@ -239,8 +327,9 @@ function buildPdf({ period, stays, reports, whenLabel, logo, fontRegular, fontSe
       ['Phản ánh mới', c.byStatus['Mới'] || 0],
       ['Đang xử lý', c.byStatus['Đang xử lý'] || 0],
       ['Đã xử lý', c.byStatus['Đã xử lý'] || 0],
+      ['Khách du lịch', c.tourists || 0],
     ];
-    const bw = (width - 5 * 10) / 6;
+    const bw = (width - 6 * 10) / 7;
     const boxTop = doc.y;
     boxes.forEach(([label, value], i) => {
       const x = left + i * (bw + 10);
@@ -283,6 +372,37 @@ function buildPdf({ period, stays, reports, whenLabel, logo, fontRegular, fontSe
       { label: 'Hình ảnh', w: 110, photo: true },
     ], reports);
 
+    doc.addPage();
+    head('Báo cáo lưu trú, phản ánh và khách du lịch');
+    doc.font(STRONG).fontSize(12).fillColor(INK).text('Khai báo khách du lịch', left, doc.y);
+    doc.y += 6;
+    doc.font(BODY).fontSize(9).fillColor(INK).text(
+      'Tổng khách du lịch: ' + (c.tourists || 0) + ' · Nam ' + (c.byGender.Nam || 0) + ' · Nữ ' + (c.byGender.Nữ || 0),
+      left,
+      doc.y,
+    );
+    doc.y += 14;
+    const ageLine = Object.entries(c.byAge || {}).map(([label, value]) => label + ' ' + value).join(' · ');
+    doc.font(BODY).fontSize(9).fillColor(INK).text('Độ tuổi: ' + (ageLine || 'không có'), left, doc.y);
+    doc.y += 14;
+    const originLine = Object.entries(c.byOrigin || {}).sort((a, b) => b[1] - a[1]).map(([label, value]) => label + ' ' + value).join(' · ');
+    doc.font(BODY).fontSize(9).fillColor(INK).text('Tỉnh / quốc tịch: ' + (originLine || 'không có'), left, doc.y, { width });
+    doc.y += 20;
+    table([
+      { label: 'STT', w: 26, value: (_, i) => i + 1 },
+      { label: 'Nhận lúc', w: 68, value: (r) => whenLabel(r.receivedAt || r.savedAt) },
+      { label: 'Mã', w: 70, value: (r) => r.id },
+      { label: 'Họ và tên', w: 100, value: (r) => r.fullName },
+      { label: 'Giấy tờ', w: 90, value: (r) => docLabel(r) },
+      { label: 'Ngày sinh', w: 54, value: (r) => dmy(r.dateOfBirth) },
+      { label: 'Giới tính', w: 40, value: (r) => r.gender },
+      { label: 'Tỉnh / quốc tịch', w: 80, value: (r) => touristOrigin(r) },
+      { label: 'Điện thoại', w: 62, value: (r) => r.phone },
+      { label: 'Địa chỉ', w: 90, value: (r) => r.address || '' },
+      { label: 'Lưu trú', w: 78, value: (r) => dmy(r.arrival) + ' – ' + dmy(r.departure) },
+      { label: 'Vào / ra', w: 70, value: (r) => touristStayText(r) },
+    ], tourists);
+
     const range = doc.bufferedPageRange();
     for (let i = 0; i < range.count; i += 1) {
       doc.switchToPage(range.start + i);
@@ -295,4 +415,4 @@ function buildPdf({ period, stays, reports, whenLabel, logo, fontRegular, fontSe
   });
 }
 
-module.exports = { STATUSES, statusOf, setStatus, withStatus, counts, buildExcel, buildPdf };
+module.exports = { STATUSES, statusOf, setStatus, withStatus, counts, buildExcel, buildPdf, touristCounts };
