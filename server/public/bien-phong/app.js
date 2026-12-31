@@ -516,6 +516,50 @@ let checkinFrame = 0;
 let pendingQr = '';
 let scanMode = '';
 let torchOn = false;
+let scanGeneration = 0;
+let scanBusy = false;
+let zoomSteps = [];
+let zoomIndex = 0;
+
+function cameraTrack() {
+  return checkinStream ? checkinStream.getVideoTracks()[0] : null;
+}
+
+function trackCapabilities() {
+  const track = cameraTrack();
+  try {
+    return track && track.getCapabilities ? track.getCapabilities() || {} : {};
+  } catch (_) {
+    return {};
+  }
+}
+
+// Guide box (the teal brackets) mapped from screen pixels to video pixels,
+// expanded a little, for a video shown with object-fit: cover.
+function guideRoi() {
+  const frame = checkinVideo.parentElement;
+  const guide = frame && frame.querySelector('.scan-brackets');
+  const vw = checkinVideo.videoWidth;
+  const vh = checkinVideo.videoHeight;
+  if (!frame || !guide || !vw || !vh) return null;
+  const fr = frame.getBoundingClientRect();
+  const gr = guide.getBoundingClientRect();
+  if (!fr.width || !fr.height || !gr.width) return null;
+  const scale = Math.max(fr.width / vw, fr.height / vh);
+  const offX = (vw * scale - fr.width) / 2;
+  const offY = (vh * scale - fr.height) / 2;
+  const x = (gr.left - fr.left + offX) / scale;
+  const y = (gr.top - fr.top + offY) / scale;
+  const w = gr.width / scale;
+  const h = gr.height / scale;
+  const padX = w * 0.3;
+  const padY = h * 0.3;
+  return [x - padX, y - padY, w + padX * 2, h + padY * 2];
+}
+
+function strongDecoderReady() {
+  return !!(window.clxQr && window.clxQr.available());
+}
 
 function showTab(name) {
   for (const view of ['home', 'scan', 'report', 'household']) {
@@ -563,7 +607,9 @@ function stopCheckinCamera() {
   }
   checkinStream = null;
   checkinVideo.srcObject = null;
+  scanGeneration += 1;
   torchOn = false;
+  resetScanControls();
   const torchButton = document.getElementById('torch-toggle');
   if (torchButton) torchButton.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3 11.2V16H9v-1.8A6 6 0 0 1 12 3z"/></svg> Bật đèn';
   scanCenter.style.display = 'block';
@@ -768,24 +814,71 @@ async function saveCheckin() {
   await loadDashboard();
 }
 
-function scanCheckinFrame() {
+// Fallback jsQR on the guide-box crop at native resolution.
+function decodeGuideCrop(roi) {
+  const vw = checkinVideo.videoWidth;
+  const vh = checkinVideo.videoHeight;
+  let sx = 0, sy = 0, sw = vw, sh = vh;
+  if (roi) {
+    sx = Math.max(0, Math.floor(roi[0]));
+    sy = Math.max(0, Math.floor(roi[1]));
+    sw = Math.max(1, Math.min(vw - sx, Math.ceil(roi[2])));
+    sh = Math.max(1, Math.min(vh - sy, Math.ceil(roi[3])));
+  }
+  checkinCanvas.width = sw;
+  checkinCanvas.height = sh;
+  checkinCanvas.getContext('2d').drawImage(checkinVideo, sx, sy, sw, sh, 0, 0, sw, sh);
+  return decodeCheckinCanvas();
+}
+
+async function readLiveFrame() {
+  const roi = guideRoi();
+  if (strongDecoderReady()) {
+    const text = await window.clxQr.scanVideo(checkinVideo, roi);
+    if (text) return text;
+    // The strong decoder is loaded; keep attempts frequent instead of
+    // adding a slow jsQR pass on every failed frame.
+    return '';
+  }
+  return decodeGuideCrop(roi) || '';
+}
+
+async function scanCheckinFrame() {
   if (!checkinStream) return;
-  if (checkinVideo.readyState >= 2 && checkinVideo.videoWidth) {
-    checkinCanvas.width = checkinVideo.videoWidth;
-    checkinCanvas.height = checkinVideo.videoHeight;
-    checkinCanvas.getContext('2d').drawImage(checkinVideo, 0, 0);
-    const qr = decodeCheckinCanvas();
+  const generation = scanGeneration;
+  if (!scanBusy && checkinVideo.readyState >= 2 && checkinVideo.videoWidth) {
+    scanBusy = true;
+    let qr = '';
+    try {
+      qr = await readLiveFrame();
+    } catch (_) {
+      qr = '';
+    }
+    scanBusy = false;
+    if (generation !== scanGeneration || !checkinStream) return;
     if (qr) {
       stopCheckinCamera();
       lookupCheckinQr(qr);
       return;
     }
   }
+  if (generation !== scanGeneration || !checkinStream) return;
   checkinFrame = requestAnimationFrame(scanCheckinFrame);
 }
 
 async function openCheckinCamera() {
+  const high = (width, height) => ({
+    video: {
+      facingMode: { ideal: 'environment' },
+      width: { ideal: width },
+      height: { ideal: height },
+    },
+    audio: false,
+  });
   const attempts = [
+    high(3840, 2160),
+    high(1920, 1080),
+    high(1280, 720),
     { video: { facingMode: { ideal: 'environment' } }, audio: false },
     { video: true, audio: false },
   ];
@@ -822,6 +915,9 @@ async function startCamera() {
     checkinStream = await openCheckinCamera();
     checkinVideo.srcObject = checkinStream;
     await checkinVideo.play();
+    await preferContinuousFocus();
+    setupScanControls();
+    if (window.clxQr) window.clxQr.warmUp();
     scanCenter.style.display = 'none';
     scanCheckinFrame();
     checkinStatus.textContent = 'Đưa mã QR vào khung quét.';
@@ -835,8 +931,8 @@ async function toggleTorch() {
     checkinStatus.textContent = 'Camera chưa mở. Không bật được đèn.';
     return;
   }
-  const track = checkinStream.getVideoTracks()[0];
-  const capabilities = track && track.getCapabilities ? track.getCapabilities() : null;
+  const track = cameraTrack();
+  const capabilities = trackCapabilities();
   if (!capabilities || !capabilities.torch) {
     checkinStatus.textContent = 'Thiết bị này không bật được đèn khi quét.';
     return;
@@ -851,6 +947,69 @@ async function toggleTorch() {
   }
 }
 
+
+async function preferContinuousFocus() {
+  const track = cameraTrack();
+  if (!track || !track.applyConstraints) return;
+  const modes = trackCapabilities().focusMode;
+  if (!Array.isArray(modes) || !modes.includes('continuous')) return;
+  try {
+    await track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] });
+  } catch (_) {}
+}
+
+function resetScanControls() {
+  const torchButton = document.getElementById('torch-toggle');
+  const zoomRow = document.getElementById('scan-zoom-row');
+  if (torchButton) torchButton.classList.add('hidden');
+  if (zoomRow) zoomRow.classList.add('hidden');
+  zoomSteps = [];
+  zoomIndex = 0;
+}
+
+// Torch button and zoom slider appear only when this camera supports them.
+function setupScanControls() {
+  resetScanControls();
+  const caps = trackCapabilities();
+  const torchButton = document.getElementById('torch-toggle');
+  if (torchButton && caps.torch) torchButton.classList.remove('hidden');
+  const zoom = caps.zoom;
+  const zoomRow = document.getElementById('scan-zoom-row');
+  const slider = document.getElementById('scan-zoom');
+  if (!zoom || typeof zoom.max !== 'number' || typeof zoom.min !== 'number' || zoom.max <= zoom.min || !zoomRow || !slider) return;
+  const step = zoom.step && zoom.step > 0 ? zoom.step : 0.1;
+  slider.min = String(zoom.min);
+  slider.max = String(zoom.max);
+  slider.step = String(step);
+  const settings = cameraTrack().getSettings ? cameraTrack().getSettings() : {};
+  const current = typeof settings.zoom === 'number' ? settings.zoom : zoom.min;
+  slider.value = String(current);
+  zoomSteps = [zoom.min, Math.min(zoom.max, Math.max(zoom.min, 2)), Math.min(zoom.max, Math.max(zoom.min, 3))].filter((v, i, all) => all.indexOf(v) === i);
+  zoomIndex = 0;
+  zoomRow.classList.remove('hidden');
+}
+
+async function applyZoom(value) {
+  const track = cameraTrack();
+  const slider = document.getElementById('scan-zoom');
+  if (!track || !zoomSteps.length) return;
+  const min = Number(slider.min);
+  const max = Number(slider.max);
+  const next = Math.max(min, Math.min(max, value));
+  try {
+    await track.applyConstraints({ advanced: [{ zoom: next }] });
+    slider.value = String(next);
+  } catch (_) {}
+}
+
+document.getElementById('scan-zoom').addEventListener('input', (event) => {
+  applyZoom(Number(event.target.value));
+});
+checkinVideo.addEventListener('click', () => {
+  if (!checkinStream || !zoomSteps.length) return;
+  zoomIndex = (zoomIndex + 1) % zoomSteps.length;
+  applyZoom(zoomSteps[zoomIndex]);
+});
 document.getElementById('scan-back').addEventListener('click', () => showTab('home'));
 document.getElementById('scan-close').addEventListener('click', () => showTab('home'));
 document.getElementById('scan-next').addEventListener('click', () => prepareScan());
@@ -877,16 +1036,26 @@ document.getElementById('checkin-file').addEventListener('change', async (event)
   if (!file) return;
   unlockCheckinSpeech();
   stopCheckinCamera();
-  try {
-    const bitmap = await createImageBitmap(file);
-    checkinCanvas.width = bitmap.width;
-    checkinCanvas.height = bitmap.height;
-    checkinCanvas.getContext('2d').drawImage(bitmap, 0, 0);
-  } catch (_) {
-    checkinStatus.textContent = 'Không đọc được ảnh QR đã chọn.';
-    return;
+  let qr = '';
+  if (window.clxQr) {
+    try {
+      qr = (await window.clxQr.decodeImage(new Uint8Array(await file.arrayBuffer()))) || '';
+    } catch (_) {
+      qr = '';
+    }
   }
-  const qr = decodeCheckinCanvas();
+  if (!qr) {
+    try {
+      const bitmap = await createImageBitmap(file);
+      checkinCanvas.width = bitmap.width;
+      checkinCanvas.height = bitmap.height;
+      checkinCanvas.getContext('2d').drawImage(bitmap, 0, 0);
+      qr = decodeCheckinCanvas();
+    } catch (_) {
+      checkinStatus.textContent = 'Không đọc được ảnh QR đã chọn.';
+      return;
+    }
+  }
   if (!qr) {
     checkinStatus.textContent = 'Không đọc được mã QR từ ảnh đã chọn.';
     return;

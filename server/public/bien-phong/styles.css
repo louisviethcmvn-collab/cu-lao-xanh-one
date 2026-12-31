@@ -636,3 +636,18 @@ input[type="time"]::-webkit-date-and-time-value {
 .bp-tab-count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 999px; background: #f2ce83; color: #1b1b1b; font-size: 12px; font-weight: 700; }
 #bp-period-counts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 #view-household, #bp-period-section { overflow-wrap: anywhere; }
+
+.scan-zoom-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid #243844;
+  border-radius: 14px;
+  background: #10202b;
+  color: #f3f8f7;
+  font-weight: 700;
+  font-size: 14px;
+}
+.scan-zoom-row input[type="range"] { flex: 1; accent-color: #2ee6c5; }
