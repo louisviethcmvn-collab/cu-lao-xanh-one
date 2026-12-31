@@ -138,6 +138,30 @@ function send(res, status, body, headers = {}) {
   res.end(payload);
 }
 
+
+const DECLARATION_CORS_ORIGINS = new Set([
+  'https://cu-lao-xanh-one.onrender.com',
+  'https://clx-one-preview.onrender.com',
+]);
+
+function declarationCorsHeaders(req) {
+  const origin = req.headers.origin;
+  if (!origin || !DECLARATION_CORS_ORIGINS.has(origin)) return null;
+  return {
+    'access-control-allow-origin': origin,
+    'access-control-allow-methods': 'POST, OPTIONS',
+    'access-control-allow-headers': 'content-type',
+    'access-control-max-age': '86400',
+    vary: 'Origin',
+  };
+}
+
+function applyDeclarationCors(req, res) {
+  const headers = declarationCorsHeaders(req);
+  if (!headers) return;
+  for (const [key, value] of Object.entries(headers)) res.setHeader(key, value);
+}
+
 function json(res, status, value) {
   send(res, status, JSON.stringify(value), {
     'content-type': 'application/json; charset=utf-8',
@@ -420,6 +444,9 @@ function acceptDeclaration(body) {
     savedAt,
     receivedAt: new Date().toISOString(),
   };
+  if (!/^\d{6}$/.test(record.id) && !/^kb-[A-Za-z0-9_-]+$/.test(record.id)) {
+    return { error: 'bad-id' };
+  }
   if (!record.fullName || !record.idNumber || !record.phone || !record.address) {
     return { error: 'missing-fields' };
   }
@@ -538,7 +565,9 @@ function parseDeclarationQr(text) {
 }
 
 function matchDeclarationQr(text) {
-  const raw = String(text || '').trim();
+  let raw = String(text || '').trim();
+  const compact = raw.replace(/\s+/g, '');
+  if (/^\d{6}$/.test(compact)) raw = compact;
   const byId = realOnly(readIndex()).find((item) => item.id === raw);
   if (byId) return { row: withDerivedAge(byId) };
   const parsed = parseDeclarationQr(raw);
@@ -1695,6 +1724,15 @@ async function handle(req, res) {
   const url = new URL(req.url, `http://${req.headers.host || '127.0.0.1'}`);
   const pathname = url.pathname;
 
+  if (pathname === '/api/declarations' && (req.method === 'OPTIONS' || req.method === 'POST')) {
+    applyDeclarationCors(req, res);
+  }
+  if (req.method === 'OPTIONS' && pathname === '/api/declarations') {
+    res.writeHead(204);
+    res.end();
+    return;
+  }
+
   if (req.method === 'POST' && pathname === '/api/declarations') {
     let body;
     try {
@@ -1705,6 +1743,17 @@ async function handle(req, res) {
     const accepted = acceptDeclaration(body || {});
     if (accepted.error) return json(res, 400, { ok: false, error: accepted.error });
     const { record, front, back } = accepted;
+    const existing = readIndex().find((row) => row.id === record.id);
+    if (existing) {
+      const same =
+        existing.idNumber === record.idNumber &&
+        existing.savedAt === record.savedAt &&
+        existing.fullName === record.fullName;
+      if (!same) {
+        return json(res, 409, { ok: false, stored: false, error: 'id-taken' });
+      }
+      return json(res, 200, { ok: true, stored: true, id: record.id });
+    }
     fs.writeFileSync(path.join(PHOTOS, `${record.id}-front.jpg`), front);
     if (back) fs.writeFileSync(path.join(PHOTOS, `${record.id}-back.jpg`), back);
     const rows = readIndex().filter((row) => row.id !== record.id);
