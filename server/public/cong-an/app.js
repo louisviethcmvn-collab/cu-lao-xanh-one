@@ -64,37 +64,63 @@ function householdLine(row) {
   return `Chủ hộ: ${esc(row.householdName)} · ${esc(row.householdId)}${row.householdVillage ? ' · ' + esc(row.householdVillage) : ''}`;
 }
 
+function stayCard(row, isNew) {
+  return `<article class="household-item${isNew ? ' is-new' : ''}" data-id="${esc(row.id)}">
+      <div class="guest-line">
+        <div class="guest-avatar" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div>
+        <div class="guest-info">
+          <h3>${esc(row.fullName)}${isNew ? '<span class="new-badge">MỚI</span>' : ''}</h3>
+          <p>${householdLine(row)}</p>
+        </div>
+      </div>
+      <div class="stay-grid">
+        <div class="wide"><small>${row.documentType === 'passport' ? 'Hộ chiếu' : 'CCCD'}</small><b>${esc(row.idNumber)}${row.documentType === 'passport' && row.nationality ? ' · ' + esc(row.nationality) : ''}</b></div>
+        <div><small>Ngày sinh</small><b>${day(row.dateOfBirth)} · ${esc(row.gender)}</b></div>
+        <div><small>Điện thoại</small><b>${esc(row.phone)}</b></div>
+        <div><small>Dự kiến đến</small><b>${day(row.arrival)}</b></div>
+        <div><small>Dự kiến rời</small><b>${day(row.departure)}</b></div>
+      </div>
+      <div class="ca-meta"><span class="status">Lưu trú ${esc(row.stayDays)} ngày</span>${row.relation ? `<span class="chip">Quan hệ: ${esc(row.relation)}</span>` : ''}</div>
+      ${row.note ? `<div class="ca-note"><small>Ghi chú</small>${esc(row.note)}</div>` : ''}
+      <div class="ca-time">Gửi lúc ${when(row.submittedAt)}</div>
+    </article>`;
+}
+
+function reportCard(row, isNew, editable) {
+  const photos = row.photoUrls || [];
+  return `<article class="household-item report-card${isNew ? ' is-new' : ''}" data-id="${esc(row.id)}">
+      <div class="ca-badges"><span class="household-badge">${esc(row.category)}</span> <span class="status-pill ${statusClass(row.status)}">${esc(row.status)}</span>${isNew ? '<span class="new-badge">MỚI</span>' : ''}</div>
+      ${photos.length ? `<div class="household-photos${photos.length === 1 ? ' single' : ''}">${photos.map((url) => `<a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="Hình ảnh phản ánh ${esc(row.category)}" /></a>`).join('')}</div>` : ''}
+      <div class="ca-report-title">${row.note ? esc(row.note) : '<span class="small">(không có nội dung)</span>'}</div>
+      <div class="small">${householdLine(row)}</div>
+      ${row.location ? `<div class="ca-location">Địa điểm: ${esc(row.location)}</div>` : ''}
+      <div class="ca-time">Gửi lúc ${when(row.submittedAt)}</div>
+      ${editable ? `<div class="status-actions" role="group" aria-label="Trạng thái xử lý">${['Mới', 'Đang xử lý', 'Đã xử lý'].map((s) => `<button type="button" data-report="${esc(row.id)}" data-status="${esc(s)}" class="${row.status === s ? 'current' : ''}" aria-pressed="${row.status === s ? 'true' : 'false'}">${esc(s)}</button>`).join('')}</div>` : ''}
+    </article>`;
+}
+
 function renderLive() {
   const staysBox = document.getElementById('live-stays');
   const reportsBox = document.getElementById('live-reports');
   const stays = latest.stays;
   const reports = latest.reports;
-  staysBox.innerHTML = stays.length ? stays.map((row) => `<article class="household-item${newStays.has(row.id) ? ' is-new' : ''}" data-id="${esc(row.id)}">
-      <strong>${esc(row.fullName)}${newStays.has(row.id) ? '<span class="new-badge">MỚI</span>' : ''}</strong>
-      <div class="small">${householdLine(row)}</div>
-      <div>${row.documentType === 'passport' ? 'Hộ chiếu' : 'CCCD'}: ${esc(row.idNumber)}${row.documentType === 'passport' && row.nationality ? ' · ' + esc(row.nationality) : ''}</div>
-      <div>Ngày sinh: ${day(row.dateOfBirth)} · ${esc(row.gender)} · ĐT: ${esc(row.phone)}${row.relation ? ' · Quan hệ: ' + esc(row.relation) : ''}</div>
-      <div>Lưu trú: ${day(row.arrival)} – ${day(row.departure)} (${esc(row.stayDays)} ngày)</div>
-      ${row.note ? `<div>Ghi chú: ${esc(row.note)}</div>` : ''}
-      <div class="small">Gửi lúc ${when(row.submittedAt)}</div>
-    </article>`).join('') : '<p class="small">Chưa có khai báo lưu trú từ chủ hộ.</p>';
-
-  reportsBox.innerHTML = reports.length ? reports.map((row) => `<article class="household-item report-card${newReports.has(row.id) ? ' is-new' : ''}" data-id="${esc(row.id)}">
-      <div class="household-photos">${(row.photoUrls || []).map((url) => `<a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="Hình ảnh phản ánh ${esc(row.category)}" /></a>`).join('')}</div>
-      <div>
-        <div><span class="household-badge">${esc(row.category)}</span> <span class="status-pill ${statusClass(row.status)}">${esc(row.status)}</span>${newReports.has(row.id) ? '<span class="new-badge">MỚI</span>' : ''}</div>
-        <div class="small">${householdLine(row)}</div>
-        ${row.location ? `<div>Địa điểm: ${esc(row.location)}</div>` : ''}
-        <div>Nội dung: ${row.note ? esc(row.note) : '<span class="small">(không có nội dung)</span>'}</div>
-        <div class="small">Gửi lúc ${when(row.submittedAt)}</div>
-        <div class="status-actions">${['Mới', 'Đang xử lý', 'Đã xử lý'].map((s) => `<button type="button" data-report="${esc(row.id)}" data-status="${esc(s)}" class="${row.status === s ? 'current' : ''}">${esc(s)}</button>`).join('')}</div>
-      </div>
-    </article>`).join('') : '<p class="small">Chưa có phản ánh hiện trường từ chủ hộ.</p>';
+  staysBox.innerHTML = stays.length ? stays.map((row) => stayCard(row, newStays.has(row.id))).join('') : '<p class="empty">Chưa có khai báo lưu trú từ chủ hộ.</p>';
+  reportsBox.innerHTML = reports.length ? reports.map((row) => reportCard(row, newReports.has(row.id), true)).join('') : '<p class="empty">Chưa có phản ánh hiện trường từ chủ hộ.</p>';
 
   const today = latest.today;
   document.getElementById('live-stays-today').textContent = String(stays.filter((r) => saigonDay(r.submittedAt) === today).length);
   document.getElementById('live-reports-today').textContent = String(reports.filter((r) => saigonDay(r.submittedAt) === today).length);
   document.getElementById('live-reports-open').textContent = String(reports.filter((r) => r.status !== 'Đã xử lý').length);
+  document.getElementById('live-reports-done').textContent = String(reports.filter((r) => r.status === 'Đã xử lý').length);
+  document.getElementById('live-stays-count').textContent = String(stays.length);
+  document.getElementById('live-reports-count').textContent = String(reports.length);
+  const freshReports = document.getElementById('ca-new-count');
+  freshReports.textContent = newReports.size ? String(newReports.size) : '';
+  freshReports.classList.toggle('hidden', !newReports.size);
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(today || ''))) {
+    const date = new Date(today + 'T12:00:00+07:00');
+    document.getElementById('today-label').textContent = new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Saigon', weekday: 'long', day: '2-digit', month: '2-digit', year: 'numeric' }).format(date);
+  }
 }
 
 async function poll() {
@@ -122,7 +148,7 @@ async function poll() {
     if (messages.length) toast('Có ' + messages.join(' và ') + ' từ chủ hộ');
     document.getElementById('live-dot').classList.remove('off');
     document.getElementById('live-text').textContent = 'Tự cập nhật mỗi 4 giây';
-    document.getElementById('live-updated').textContent = '· Lần kiểm tra cuối ' + new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Saigon', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
+    document.getElementById('live-updated').textContent = 'Lần kiểm tra cuối ' + new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Saigon', hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(new Date());
   } catch (error) {
     if (error && error.message === 'login') return;
     document.getElementById('live-dot').classList.add('off');
@@ -151,9 +177,20 @@ document.getElementById('live-reports').addEventListener('click', async (event) 
 });
 
 function showTab(name) {
-  for (const view of ['live', 'report']) document.getElementById('view-' + view).classList.toggle('hidden', view !== name);
-  document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.classList.toggle('active', b.dataset.tab === name));
-  if (name === 'report') loadReport().catch(() => {});
+  const isReport = name === 'report';
+  document.getElementById('view-live').classList.toggle('hidden', isReport);
+  document.getElementById('view-report').classList.toggle('hidden', !isReport);
+  document.getElementById('view-live').dataset.filter = name === 'stays' || name === 'reports' ? name : 'all';
+  document.getElementById('live-stays-section').classList.toggle('hidden', name === 'reports');
+  document.getElementById('live-reports-section').classList.toggle('hidden', name === 'stays');
+  document.getElementById('filter-title').textContent = name === 'stays' ? 'Khai báo lưu trú' : name === 'reports' ? 'Phản ánh hiện trường' : '';
+  document.querySelectorAll('#tabbar [data-tab]').forEach((b) => {
+    b.classList.toggle('active', b.dataset.tab === name);
+    if (b.dataset.tab === name) b.setAttribute('aria-current', 'page');
+    else b.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+  if (isReport) loadReport().catch(() => {});
 }
 document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.addEventListener('click', () => showTab(b.dataset.tab)));
 
@@ -180,35 +217,29 @@ async function loadReport() {
   const data = await response.json();
   label.textContent = periodLabel(data.period) + ' · theo thời điểm chủ hộ gửi';
   const c = data.counts;
-  const cats = ['Tai nạn', 'Trộm cắp', 'Vệ sinh', 'Khác'].map((k) => `<div class="stat"><div class="stat-label">${k}</div><div class="num">${esc(c.byCategory[k] || 0)}</div></div>`).join('');
   document.getElementById('report-counts').innerHTML = `
-    <div class="stat"><div class="stat-label">Khai báo lưu trú</div><div class="num accent" id="count-stays">${esc(c.stays)}</div></div>
+    <div class="stat main"><div class="stat-label">Khai báo lưu trú</div><div class="num accent" id="count-stays">${esc(c.stays)}</div></div>
     <div class="stat"><div class="stat-label">Phản ánh hiện trường</div><div class="num gold" id="count-reports">${esc(c.reports)}</div></div>
-    <div class="stat"><div class="stat-label">Số hộ có gửi</div><div class="num">${esc(c.households)}</div></div>
-    ${cats}
-    ${['Mới', 'Đang xử lý', 'Đã xử lý'].map((s) => `<div class="stat"><div class="stat-label">Phản ánh · ${s}</div><div class="num">${esc(c.byStatus[s] || 0)}</div></div>`).join('')}`;
+    <div class="stat"><div class="stat-label">Số hộ có gửi</div><div class="num blue">${esc(c.households)}</div></div>`;
+  const total = Number(c.reports) || 0;
+  const bar = (label, value, color) => {
+    const n = Number(value) || 0;
+    const pct = total ? Math.min(100, Math.max(0, n / total * 100)) : 0;
+    return `<div class="age-row"><span>${esc(label)}</span><b>${esc(value || 0)}</b><div class="bar"><span style="width:${pct}%;background:${color}"></span></div></div>`;
+  };
+  document.getElementById('report-breakdown').innerHTML = `
+    <div class="chart-block"><h3>Phản ánh theo loại</h3><div class="age">
+      ${['Tai nạn', 'Trộm cắp', 'Vệ sinh', 'Khác'].map((k) => bar(k, c.byCategory[k], 'var(--accent)')).join('')}
+    </div></div>
+    <div class="chart-block"><h3>Tình trạng xử lý</h3><div class="age">
+      ${[['Mới', 'var(--gold)'], ['Đang xử lý', 'var(--blue)'], ['Đã xử lý', 'var(--accent)']].map(([s, color]) => bar('Phản ánh · ' + s, c.byStatus[s], color)).join('')}
+    </div></div>`;
   document.getElementById('excel').href = '/api/cong-an/export.xlsx?' + query;
   document.getElementById('pdf').href = '/api/cong-an/export.pdf?' + query;
   const stays = data.stays || [];
-  document.getElementById('report-stays').innerHTML = stays.length ? `<div class="household-list">${stays.map((row) => `<article class="household-item">
-      <strong>${esc(row.fullName)}</strong>
-      <div class="small">${householdLine(row)}</div>
-      <div>${row.documentType === 'passport' ? 'Hộ chiếu' : 'CCCD'}: ${esc(row.idNumber)}${row.documentType === 'passport' && row.nationality ? ' · ' + esc(row.nationality) : ''} · Ngày sinh: ${day(row.dateOfBirth)} · ${esc(row.gender)} · ĐT: ${esc(row.phone)}</div>
-      <div>Lưu trú: ${day(row.arrival)} – ${day(row.departure)} (${esc(row.stayDays)} ngày)${row.relation ? ' · Quan hệ: ' + esc(row.relation) : ''}</div>
-      ${row.note ? `<div>Ghi chú: ${esc(row.note)}</div>` : ''}
-      <div class="small">Gửi lúc ${when(row.submittedAt)}</div>
-    </article>`).join('')}</div>` : '<p class="small">Không có khai báo lưu trú trong kỳ này.</p>';
+  document.getElementById('report-stays').innerHTML = stays.length ? `<div class="household-list">${stays.map((row) => stayCard(row, false)).join('')}</div>` : '<p class="empty">Không có khai báo lưu trú trong kỳ này.</p>';
   const reports = data.reports || [];
-  document.getElementById('report-reports').innerHTML = reports.length ? `<div class="household-list">${reports.map((row) => `<article class="household-item report-card">
-      <div class="household-photos">${(row.photoUrls || []).map((u) => `<a href="${esc(u)}" target="_blank" rel="noopener"><img src="${esc(u)}" alt="Hình ảnh phản ánh" /></a>`).join('')}</div>
-      <div>
-        <div><span class="household-badge">${esc(row.category)}</span> <span class="status-pill ${statusClass(row.status)}">${esc(row.status)}</span></div>
-        <div class="small">${householdLine(row)}</div>
-        ${row.location ? `<div>Địa điểm: ${esc(row.location)}</div>` : ''}
-        <div>Nội dung: ${row.note ? esc(row.note) : '<span class="small">(không có nội dung)</span>'}</div>
-        <div class="small">Gửi lúc ${when(row.submittedAt)}</div>
-      </div>
-    </article>`).join('')}</div>` : '<p class="small">Không có phản ánh hiện trường trong kỳ này.</p>';
+  document.getElementById('report-reports').innerHTML = reports.length ? `<div class="household-list">${reports.map((row) => reportCard(row, false, false)).join('')}</div>` : '<p class="empty">Không có phản ánh hiện trường trong kỳ này.</p>';
 }
 
 document.querySelectorAll('.period-tabs button').forEach((b) => b.addEventListener('click', () => {

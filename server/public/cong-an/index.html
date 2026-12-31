@@ -3,18 +3,16 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <title>Công an xã · Cù Lao Xanh One</title>
+    <title>Công an xã · Cù Lao Xanh</title>
     <link rel="stylesheet" href="/cong-an/styles.css" />
   </head>
   <body>
     <main id="login" class="login hidden">
       <div class="brand">
-        <div class="logo" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m12 6 1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5L7 9.6l3.5-.4z"/></svg>
-        </div>
+        <div class="logo"><img src="/cong-an/nhon_chau_logo.png" alt="Nhơn Châu" /></div>
         <div>
-          <small>CỔNG CÔNG AN XÃ</small>
-          <h1>Nhơn Châu</h1>
+          <small>QUẢN LÝ CÔNG AN XÃ</small>
+          <h1>Cù Lao Xanh</h1>
         </div>
       </div>
       <p class="login-copy">Đăng nhập để nhận khai báo lưu trú và phản ánh hiện trường do chủ hộ gửi, xem báo cáo theo ngày, tháng, năm.</p>
@@ -37,12 +35,10 @@
     <div id="app" class="shell hidden">
       <header id="app-header">
         <div class="brand">
-          <div class="logo" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m12 6 1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5L7 9.6l3.5-.4z"/></svg>
-          </div>
+          <div class="logo"><img src="/cong-an/nhon_chau_logo.png" alt="Nhơn Châu" /></div>
           <div>
-            <small>CỔNG CÔNG AN XÃ</small>
-            <h1>Nhơn Châu</h1>
+            <small>QUẢN LÝ CÔNG AN XÃ</small>
+            <h1>Cù Lao Xanh</h1>
           </div>
         </div>
         <div class="profile">
@@ -52,38 +48,93 @@
       </header>
 
       <main>
-        <section id="view-live" class="page">
-          <div class="main-head">
+        <section id="view-live" class="page" data-filter="all">
+          <div class="main-head ca-hero">
             <div>
-              <div class="eyebrow">Tiếp nhận từ chủ hộ</div>
+              <div class="eyebrow" id="today-label">Đảo Cù Lao Xanh · Nhơn Châu</div>
               <h2>Thông tin mới từ các hộ</h2>
-              <div class="small">Khai báo lưu trú và phản ánh hiện trường hiện ngay khi chủ hộ gửi</div>
+              <div class="small">Lưu trú và phản ánh của chủ hộ</div>
+            </div>
+<svg class="hero-art" viewBox="0 0 360 168" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="ca-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c3033"/><stop offset=".68" stop-color="#245951"/><stop offset="1" stop-color="#627b64"/></linearGradient>
+    <linearGradient id="ca-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#235851"/><stop offset="1" stop-color="#102e31"/></linearGradient>
+    <linearGradient id="ca-shield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b8270"/><stop offset=".5" stop-color="#205f52"/><stop offset="1" stop-color="#123e3d"/></linearGradient>
+    <radialGradient id="ca-glow"><stop offset="0" stop-color="#f2ce83" stop-opacity=".38"/><stop offset="1" stop-color="#f2ce83" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="360" height="168" fill="url(#ca-sky)"/>
+  <circle cx="291" cy="83" r="90" fill="url(#ca-glow)"/>
+  <circle cx="291" cy="83" r="67" fill="none" stroke="#b6e4ce" stroke-opacity=".16"/>
+  <circle cx="291" cy="83" r="55" fill="none" stroke="#b6e4ce" stroke-opacity=".18" stroke-dasharray="2 5"/>
+  <path d="M0 119 35 111 65 112 95 99 124 104 157 89 187 96 216 79 247 87 278 75 310 91 337 82 360 88V168H0Z" fill="#315e54"/>
+  <path d="M0 128Q70 119 129 126T246 119T360 117V168H0Z" fill="url(#ca-sea)"/>
+  <path d="M196 168Q225 150 267 151L310 139 360 126V168Z" fill="#153f37"/>
+  <g fill="none" stroke="#9cd5c2" stroke-opacity=".23" stroke-linecap="round"><path d="M130 135h35m20 0h12m62 5h42M90 147h48m13 7h37m-57 8h45m15-5h32m128-8h29"/></g>
+  <path d="M291 23 333 39v35c0 30-17 49-42 63-25-14-42-33-42-63V39Z" fill="#071f22" opacity=".35" transform="translate(0 5)"/>
+  <path d="M291 23 333 39v35c0 30-17 49-42 63-25-14-42-33-42-63V39Z" fill="url(#ca-shield)" stroke="#f2ce83" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M291 33 324 46v28c0 24-13 40-33 52-20-12-33-28-33-52V46Z" fill="none" stroke="#bce8d6" stroke-opacity=".55" stroke-width="1.3"/>
+  <path d="m273 78 12 12 25-27" fill="none" stroke="#edf7e9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M279 102q12 6 24 0" fill="none" stroke="#f2ce83" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+          </div>
+
+          <div class="live-bar">
+            <span class="live-status"><span id="live-dot" class="live-dot" aria-hidden="true"></span><span id="live-text">Tự cập nhật mỗi 4 giây</span></span>
+            <span id="live-updated"></span>
+          </div>
+
+          <div class="section-title live-filter-title"><h2 id="filter-title"></h2></div>
+
+          <div class="stats live-summary">
+            <div class="stat main">
+              <div class="stat-label">Lưu trú hôm nay</div>
+              <div class="num" id="live-stays-today">0</div>
+              <div class="sub">Chủ hộ khai báo</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><i class="dot"></i>Phản ánh hôm nay</div>
+              <div class="num accent" id="live-reports-today">0</div>
+              <div class="sub">Phản ánh hiện trường</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><i class="dot gold-dot"></i>Chưa xử lý xong</div>
+              <div class="num gold" id="live-reports-open">0</div>
+              <div class="sub">Phản ánh Mới, Đang xử lý</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label"><i class="dot blue-dot"></i>Đã xử lý</div>
+              <div class="num blue" id="live-reports-done">0</div>
+              <div class="sub">Phản ánh đã hoàn tất</div>
             </div>
           </div>
-          <div class="live-bar">
-            <span id="live-dot" class="live-dot" aria-hidden="true"></span>
-            <span id="live-text" class="small">Tự cập nhật mỗi 4 giây</span>
-            <span id="live-updated" class="small"></span>
-          </div>
-          <div class="counts">
-            <div class="stat"><div class="stat-label">Lưu trú hôm nay</div><div class="num" id="live-stays-today">0</div></div>
-            <div class="stat"><div class="stat-label">Phản ánh hôm nay</div><div class="num" id="live-reports-today">0</div></div>
-            <div class="stat"><div class="stat-label">Phản ánh chưa xử lý xong</div><div class="num gold" id="live-reports-open">0</div></div>
-          </div>
-          <section class="card stats-block">
-            <h3>Khai báo lưu trú của chủ hộ</h3>
+
+          <section id="live-stays-section" class="card stats-block">
+            <div class="card-head">
+              <div>
+                <h3>Khai báo lưu trú của chủ hộ</h3>
+                <div class="small">Người thân, người quen lưu trú tại hộ</div>
+              </div>
+              <span class="chip" id="live-stays-count">0</span>
+            </div>
             <div id="live-stays" class="household-list"></div>
           </section>
-          <section class="card stats-block">
-            <h3>Phản ánh hiện trường</h3>
+          <section id="live-reports-section" class="card stats-block">
+            <div class="card-head">
+              <div>
+                <h3>Phản ánh hiện trường</h3>
+                <div class="small">Tai nạn, trộm cắp, vệ sinh và khác</div>
+              </div>
+              <span class="chip" id="live-reports-count">0</span>
+            </div>
             <div id="live-reports" class="household-list"></div>
           </section>
+          <div class="tiny-brand">TravelQ · Hệ thống khai báo du lịch số</div>
         </section>
 
         <section id="view-report" class="page hidden">
           <div class="main-head">
             <div>
-              <div class="eyebrow">Thống kê</div>
+              <div class="eyebrow">Thống kê &amp; đối soát</div>
               <h2>Báo cáo lưu trú và phản ánh</h2>
               <div class="small">Tính theo thời điểm chủ hộ gửi</div>
             </div>
@@ -100,8 +151,9 @@
               <div class="field" id="wrap-year" hidden><label for="p-year">Năm</label><input id="p-year" type="number" min="2020" max="2100" /></div>
               <button id="p-show" type="button" class="primary">Xem báo cáo</button>
             </div>
-            <p id="period-label" class="small"></p>
+            <p id="period-label" class="notice"></p>
             <div class="counts" id="report-counts"></div>
+            <div id="report-breakdown" class="report-breakdown"></div>
             <div class="export">
               <h3>Xuất báo cáo</h3>
               <div class="export-actions">
@@ -109,18 +161,37 @@
                 <a id="pdf" class="primary" href="#" download>Xuất PDF</a>
               </div>
             </div>
-            <h3>Khai báo lưu trú</h3>
-            <div class="table-wrap" id="report-stays"></div>
-            <h3>Phản ánh hiện trường</h3>
-            <div class="table-wrap" id="report-reports"></div>
           </article>
+          <section class="card stats-block">
+            <div class="card-head"><div><h3>Khai báo lưu trú</h3><div class="small">Danh sách trong kỳ đã chọn</div></div></div>
+            <div id="report-stays"></div>
+          </section>
+          <section class="card stats-block">
+            <div class="card-head"><div><h3>Phản ánh hiện trường</h3><div class="small">Danh sách trong kỳ đã chọn</div></div></div>
+            <div id="report-reports"></div>
+          </section>
+          <div class="tiny-brand">TravelQ · Hệ thống khai báo du lịch số</div>
         </section>
       </main>
 
       <footer id="tabbar" class="footer">
         <nav class="nav" aria-label="Công an xã">
-          <button type="button" data-tab="live" class="active">Tiếp nhận</button>
-          <button type="button" data-tab="report">Báo cáo</button>
+          <button type="button" data-tab="live" class="active">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+            Tiếp nhận
+          </button>
+          <button type="button" data-tab="reports">
+            <span class="scan-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m8.5 12 2.4 2.4 4.6-4.8"/></svg><span id="ca-new-count" class="ca-nav-count hidden"></span></span>
+            Phản ánh
+          </button>
+          <button type="button" data-tab="report">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 16v-3m4 3V9m4 7V6"/></svg>
+            Báo cáo
+          </button>
+          <button type="button" data-tab="stays">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+            Lưu trú
+          </button>
         </nav>
       </footer>
     </div>
