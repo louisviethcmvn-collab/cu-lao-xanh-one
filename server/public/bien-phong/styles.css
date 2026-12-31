@@ -614,3 +614,25 @@ input[type="time"]::-webkit-date-and-time-value {
   .card { padding: 11px; }
   .nav button { min-width: 70px; }
 }
+
+.household-list { display: grid; gap: 10px; margin-top: 8px; }
+.household-item { border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px; display: grid; gap: 3px; }
+.household-item h3 { margin: 0; }
+.household-badge { display: inline-block; justify-self: start; padding: 2px 10px; border-radius: 999px; background: rgba(105,223,186,0.16); color: var(--accent); font-weight: 700; font-size: 13px; }
+.household-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.household-photos img { width: 120px; height: 120px; object-fit: cover; border-radius: 10px; }
+
+/* Bien phong household photo reports */
+.household-item.bp-new { border-color: #f2ce83; box-shadow: 0 0 0 2px rgba(242,206,131,0.35); background: rgba(242,206,131,0.08); }
+.bp-new-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; background: #f2ce83; color: #1b1b1b; font-weight: 700; font-size: 12px; margin-left: 6px; }
+.bp-status { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+.bp-moi { background: rgba(242,206,131,0.2); color: var(--gold); }
+.bp-dang { background: rgba(130,184,255,0.2); color: var(--blue); }
+.bp-xong { background: rgba(105,223,186,0.18); color: var(--accent); }
+.bp-status-actions, .bp-period-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
+.bp-status-actions button, .bp-period-tabs button { border: 1px solid var(--line); background: var(--panel2); color: var(--text); border-radius: 8px; padding: 5px 10px; font-size: 13px; }
+.bp-status-actions button.current { border-color: var(--accent); color: var(--accent); }
+.bp-toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: 84px; width: max-content; max-width: calc(100% - 24px); background: #f2ce83; color: #1b1b1b; border: 0; padding: 10px 16px; border-radius: 12px; font-weight: 600; z-index: 30; box-shadow: 0 6px 20px rgba(0,0,0,0.35); }
+.bp-tab-count { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 999px; background: #f2ce83; color: #1b1b1b; font-size: 12px; font-weight: 700; }
+#bp-period-counts { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+#view-household, #bp-period-section { overflow-wrap: anywhere; }

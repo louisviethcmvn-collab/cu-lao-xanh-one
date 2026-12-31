@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <title>Công an xã · Cù Lao Xanh One</title>
+    <link rel="stylesheet" href="/cong-an/styles.css" />
+  </head>
+  <body>
+    <main id="login" class="login hidden">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m12 6 1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5L7 9.6l3.5-.4z"/></svg>
+        </div>
+        <div>
+          <small>CỔNG CÔNG AN XÃ</small>
+          <h1>Nhơn Châu</h1>
+        </div>
+      </div>
+      <p class="login-copy">Đăng nhập để nhận khai báo lưu trú và phản ánh hiện trường do chủ hộ gửi, xem báo cáo theo ngày, tháng, năm.</p>
+      <form id="login-form">
+        <label class="field">
+          Mật khẩu Công an xã
+          <span class="password-field">
+            <input id="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" />
+            <button id="password-toggle" class="password-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Hiện mật khẩu">
+              <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+              <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 10.6A3 3 0 0 0 12 15a3 3 0 0 0 2.4-1.2"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 3.8"/><path d="M6.1 6.1A18 18 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 4.2-.8"/></svg>
+            </button>
+          </span>
+        </label>
+        <button type="submit">Đăng nhập</button>
+        <p id="login-error" class="error" hidden>Mật khẩu không đúng.</p>
+      </form>
+    </main>
+
+    <div id="app" class="shell hidden">
+      <header id="app-header">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6z"/><path d="m12 6 1.5 3.2 3.5.4-2.6 2.4.7 3.5-3.1-1.7-3.1 1.7.7-3.5L7 9.6l3.5-.4z"/></svg>
+          </div>
+          <div>
+            <small>CỔNG CÔNG AN XÃ</small>
+            <h1>Nhơn Châu</h1>
+          </div>
+        </div>
+        <div class="profile">
+          <button id="logout" type="button" class="logout">Đăng xuất</button>
+          <div class="avatar">CA</div>
+        </div>
+      </header>
+
+      <main>
+        <section id="view-live" class="page">
+          <div class="main-head">
+            <div>
+              <div class="eyebrow">Tiếp nhận từ chủ hộ</div>
+              <h2>Thông tin mới từ các hộ</h2>
+              <div class="small">Khai báo lưu trú và phản ánh hiện trường hiện ngay khi chủ hộ gửi</div>
+            </div>
+          </div>
+          <div class="live-bar">
+            <span id="live-dot" class="live-dot" aria-hidden="true"></span>
+            <span id="live-text" class="small">Tự cập nhật mỗi 4 giây</span>
+            <span id="live-updated" class="small"></span>
+          </div>
+          <div class="counts">
+            <div class="stat"><div class="stat-label">Lưu trú hôm nay</div><div class="num" id="live-stays-today">0</div></div>
+            <div class="stat"><div class="stat-label">Phản ánh hôm nay</div><div class="num" id="live-reports-today">0</div></div>
+            <div class="stat"><div class="stat-label">Phản ánh chưa xử lý xong</div><div class="num gold" id="live-reports-open">0</div></div>
+          </div>
+          <section class="card stats-block">
+            <h3>Khai báo lưu trú của chủ hộ</h3>
+            <div id="live-stays" class="household-list"></div>
+          </section>
+          <section class="card stats-block">
+            <h3>Phản ánh hiện trường</h3>
+            <div id="live-reports" class="household-list"></div>
+          </section>
+        </section>
+
+        <section id="view-report" class="page hidden">
+          <div class="main-head">
+            <div>
+              <div class="eyebrow">Thống kê</div>
+              <h2>Báo cáo lưu trú và phản ánh</h2>
+              <div class="small">Tính theo thời điểm chủ hộ gửi</div>
+            </div>
+          </div>
+          <article class="card">
+            <div class="period-tabs" role="tablist">
+              <button type="button" data-kind="day" class="active">Ngày</button>
+              <button type="button" data-kind="month">Tháng</button>
+              <button type="button" data-kind="year">Năm</button>
+            </div>
+            <div class="period-inputs">
+              <div class="field" id="wrap-day"><label for="p-day">Ngày</label><input id="p-day" type="date" /></div>
+              <div class="field" id="wrap-month" hidden><label for="p-month">Tháng</label><input id="p-month" type="month" /></div>
+              <div class="field" id="wrap-year" hidden><label for="p-year">Năm</label><input id="p-year" type="number" min="2020" max="2100" /></div>
+              <button id="p-show" type="button" class="primary">Xem báo cáo</button>
+            </div>
+            <p id="period-label" class="small"></p>
+            <div class="counts" id="report-counts"></div>
+            <div class="export">
+              <h3>Xuất báo cáo</h3>
+              <div class="export-actions">
+                <a id="excel" class="primary" href="#" download>Xuất Excel</a>
+                <a id="pdf" class="primary" href="#" download>Xuất PDF</a>
+              </div>
+            </div>
+            <h3>Khai báo lưu trú</h3>
+            <div class="table-wrap" id="report-stays"></div>
+            <h3>Phản ánh hiện trường</h3>
+            <div class="table-wrap" id="report-reports"></div>
+          </article>
+        </section>
+      </main>
+
+      <footer id="tabbar" class="footer">
+        <nav class="nav" aria-label="Công an xã">
+          <button type="button" data-tab="live" class="active">Tiếp nhận</button>
+          <button type="button" data-tab="report">Báo cáo</button>
+        </nav>
+      </footer>
+    </div>
+    <div id="toast" class="toast" hidden></div>
+    <script src="/cong-an/app.js"></script>
+  </body>
+</html>

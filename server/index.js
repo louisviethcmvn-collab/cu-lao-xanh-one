@@ -27,6 +27,8 @@ const {
   personKey,
   repeatGuests,
 } = require('./report');
+const householdServices = require('./household-services');
+const congAn = require('./cong-an');
 
 const ROOT = __dirname;
 const DATA = path.join(ROOT, 'data');
@@ -41,9 +43,12 @@ const ROLE_MANAGE = 'manage';
 const ROLE_BIEN_PHONG = 'bien-phong';
 const ROLE_ADMIN = 'admin-vdti';
 const ROLE_RESIDENT = 'resident';
+const ROLE_CONG_AN = 'cong-an';
 const TOURIST = process.env.TOURIST_DIR || path.join(ROOT, '..', 'build', 'web');
 const MANAGE = path.join(ROOT, 'public', 'manage');
 const BIEN_PHONG = path.join(ROOT, 'public', 'bien-phong');
+const CONG_AN = path.join(ROOT, 'public', 'cong-an');
+const CONG_AN_PASSWORD_FILE = path.join(DATA, 'cong-an-password.txt');
 const CU_DAN = path.join(ROOT, 'public', 'cu-dan');
 const FONT = path.join(ROOT, '..', 'assets', 'fonts', 'Inter-Regular.ttf');
 const FONT_SEMI = path.join(ROOT, '..', 'assets', 'fonts', 'Inter-SemiBold.ttf');
@@ -68,6 +73,10 @@ function readSecret(file, envName) {
 
 function password() {
   return readSecret(PASSWORD_FILE, 'CLX_MANAGE_PASSWORD');
+}
+
+function congAnPassword() {
+  return readSecret(CONG_AN_PASSWORD_FILE, 'CLX_CONG_AN_PASSWORD');
 }
 
 function adminPassword() {
@@ -179,6 +188,7 @@ function sessionRole(req) {
     readSession(req, 'clx_admin')?.role ||
     readSession(req, 'clx_bien_phong')?.role ||
     readSession(req, 'clx_manage')?.role ||
+    readSession(req, 'clx_cong_an')?.role ||
     null
   );
 }
@@ -903,6 +913,11 @@ function statsFor(rows) {
   };
 }
 
+function dmyText(day) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day || ''));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : String(day || '');
+}
+
 function submittedLabel(iso) {
   const parts = saigonParts(new Date(iso));
   return `${parts.day} ${parts.time}`;
@@ -1491,10 +1506,11 @@ function drawPdfChart(doc, chart) {
   doc.moveDown(0.6);
 }
 
-function buildPdf(period, { real = false } = {}) {
+function buildPdf(period, { real = false, householdReports = false } = {}) {
   const report = reportFor(period, { real });
   return buildStyledPdf({
     period,
+    householdReports: householdReports ? bpReports.exportRows(period) : null,
     rows: report.rows,
     stats: report.stats,
     chart: report.chart,
@@ -1573,6 +1589,106 @@ function serveFile(res, file) {
   if (!file || !fs.existsSync(file) || fs.statSync(file).isDirectory()) return false;
   send(res, 200, fs.readFileSync(file), { 'content-type': contentType(file) });
   return true;
+}
+
+const bpReports = require('./bien-phong-reports').create({ householdServices, congAn, dayOf, submittedLabel });
+
+function staffHouseholdList(res, pathname, base) {
+  if (pathname.endsWith('/household-stays')) {
+    return json(res, 200, { ok: true, rows: householdServices.staysFor(null) });
+  }
+  const rows = householdServices.reportsFor(null).map((row) => ({
+    ...row,
+    photoUrls: row.photos.map((_, index) => `${base}/household-report-photo/${row.id}/${index}`),
+  }));
+  return json(res, 200, { ok: true, rows });
+}
+
+async function readJsonBody(req, limit) {
+  try {
+    return JSON.parse((await readBody(req, limit)).toString('utf8')) || {};
+  } catch (error) {
+    return error && error.message === 'too-large' ? { __tooLarge: true } : null;
+  }
+}
+
+async function handleResidentServices(req, res, pathname) {
+  const known = [
+    '/api/cu-dan/portrait',
+    '/api/cu-dan/stays',
+    '/api/cu-dan/reports',
+  ];
+  const ownPhoto = pathname.match(/^\/api\/cu-dan\/report-photo\/([a-z0-9-]+)\/(\d+)$/);
+  if (!known.includes(pathname) && !ownPhoto) return false;
+  const session = residentSession(req);
+  if (!session) {
+    json(res, 401, { ok: false, error: 'login-required' });
+    return true;
+  }
+  const id = normalizeId(session.residentId);
+  const household = publicCard(findById(id));
+  if (!household || !/^CLX\.111\.\d{3}$/.test(id)) {
+    json(res, 401, { ok: false, error: 'login-required' });
+    return true;
+  }
+
+  if (ownPhoto) {
+    if (req.method !== 'GET') { json(res, 405, { ok: false }); return true; }
+    const found = householdServices.reportPhotoPath(ownPhoto[1], ownPhoto[2]);
+    if (!found || found.row.householdId !== id || !serveFile(res, found.file)) json(res, 404, { ok: false });
+    return true;
+  }
+
+  if (pathname === '/api/cu-dan/portrait') {
+    if (req.method === 'GET') {
+      json(res, 200, { ok: true, custom: householdServices.hasPortrait(id), updatedAt: householdServices.portraitUpdatedAt(id) });
+      return true;
+    }
+    if (req.method !== 'POST') { json(res, 405, { ok: false }); return true; }
+    const body = await readJsonBody(req, 12 * 1024 * 1024);
+    if (!body || body.__tooLarge) { json(res, 400, { ok: false, error: 'too-large' }); return true; }
+    const image = householdServices.decodeImage(body.photo);
+    if (!image) { json(res, 400, { ok: false, error: 'bad-image' }); return true; }
+    const approved = path.join(CU_DAN, 'cards', `${id}.webp`);
+    const saved = await householdServices.savePortrait(id, approved, image);
+    if (saved.error) { json(res, saved.error === 'bad-image' ? 400 : 500, { ok: false, error: saved.error }); return true; }
+    json(res, 200, { ok: true, id, updatedAt: householdServices.portraitUpdatedAt(id) });
+    return true;
+  }
+
+  if (pathname === '/api/cu-dan/stays') {
+    if (req.method === 'GET') {
+      json(res, 200, { ok: true, rows: householdServices.staysFor(id) });
+      return true;
+    }
+    if (req.method !== 'POST') { json(res, 405, { ok: false }); return true; }
+    const body = await readJsonBody(req, 64 * 1024);
+    if (!body || body.__tooLarge) { json(res, 400, { ok: false, error: 'invalid-json' }); return true; }
+    const accepted = householdServices.acceptStay(body, household);
+    if (accepted.error) { json(res, 400, { ok: false, error: accepted.error }); return true; }
+    householdServices.addStay(accepted.row);
+    json(res, 200, { ok: true, row: accepted.row });
+    return true;
+  }
+
+  if (pathname === '/api/cu-dan/reports') {
+    if (req.method === 'GET') {
+      const rows = householdServices.reportsFor(id).map((row) => ({
+        ...row,
+        photoUrls: row.photos.map((_, index) => `/api/cu-dan/report-photo/${row.id}/${index}`),
+      }));
+      json(res, 200, { ok: true, rows, categories: householdServices.CATEGORIES });
+      return true;
+    }
+    if (req.method !== 'POST') { json(res, 405, { ok: false }); return true; }
+    const body = await readJsonBody(req, 24 * 1024 * 1024);
+    if (!body || body.__tooLarge) { json(res, 400, { ok: false, error: 'too-large' }); return true; }
+    const accepted = householdServices.acceptReport(body, household);
+    if (accepted.error) { json(res, 400, { ok: false, error: accepted.error }); return true; }
+    json(res, 200, { ok: true, id: accepted.row.id });
+    return true;
+  }
+  return false;
 }
 
 async function handle(req, res) {
@@ -1657,7 +1773,8 @@ async function handle(req, res) {
     if (!session) return json(res, 401, { ok: false, error: 'login-required' });
     const id = normalizeId(session.residentId);
     if (!/^CLX\.111\.\d{3}$/.test(id)) return json(res, 404, { ok: false });
-    const file = path.join(CU_DAN, 'cards', `${id}.webp`);
+    const custom = householdServices.portraitCardPath(id);
+    const file = custom && fs.existsSync(custom) ? custom : path.join(CU_DAN, 'cards', `${id}.webp`);
     if (!serveFile(res, file)) return json(res, 404, { ok: false });
     return;
   }
@@ -1688,6 +1805,127 @@ async function handle(req, res) {
     }
     setResidentPassword(session.residentId, next);
     return json(res, 200, { ok: true });
+  }
+
+
+  // ---- Household-head services (NC-3 review): portrait, stay declaration, photo report ----
+  if (pathname.startsWith('/api/cu-dan/')) {
+    const handled = await handleResidentServices(req, res, pathname);
+    if (handled) return;
+  }
+
+  if (req.method === 'GET' && pathname === '/api/bien-phong/household-reports') {
+    if (!requireRole(req, res, ROLE_BIEN_PHONG, 'clx_bien_phong')) return;
+    let period = null;
+    let reports;
+    if (url.searchParams.has('period')) {
+      period = periodFromRequest(url);
+      if (period.error) return json(res, 400, { ok: false, error: period.error });
+      reports = bpReports.inPeriod(period);
+    } else {
+      reports = bpReports.all();
+    }
+    return json(res, 200, { ok: true, period, rows: reports, counts: congAn.counts([], reports), statuses: congAn.STATUSES });
+  }
+  {
+    const bpStatus = pathname.match(/^\/api\/bien-phong\/household-reports\/([a-z0-9-]+)\/status$/);
+    if (req.method === 'POST' && bpStatus) {
+      if (!requireRole(req, res, ROLE_BIEN_PHONG, 'clx_bien_phong')) return;
+      const exists = householdServices.reportsFor(null).some((row) => row.id === bpStatus[1]);
+      if (!exists) return json(res, 404, { ok: false, error: 'not-found' });
+      let body = {};
+      try { body = JSON.parse((await readBody(req, 4096)).toString('utf8')) || {}; } catch (_) { body = {}; }
+      const saved = congAn.setStatus(bpStatus[1], String(body.status || ''));
+      if (saved.error) return json(res, 400, { ok: false, error: saved.error });
+      return json(res, 200, { ok: true, id: bpStatus[1], status: saved.status });
+    }
+  }
+  if (req.method === 'GET' && pathname === '/api/bien-phong/household-stays') {
+    if (!requireRole(req, res, ROLE_BIEN_PHONG, 'clx_bien_phong')) return;
+    return staffHouseholdList(res, pathname, '/api/bien-phong');
+  }
+  if (req.method === 'GET' && (pathname === '/api/manage/household-stays' || pathname === '/api/manage/household-reports')) {
+    if (!requireAuth(req, res)) return;
+    return staffHouseholdList(res, pathname, '/api/manage');
+  }
+  {
+    const staffPhoto = pathname.match(/^\/api\/(bien-phong|manage)\/household-report-photo\/([a-z0-9-]+)\/(\d+)$/);
+    if (req.method === 'GET' && staffPhoto) {
+      if (staffPhoto[1] === 'bien-phong') {
+        if (!requireRole(req, res, ROLE_BIEN_PHONG, 'clx_bien_phong')) return;
+      } else if (!requireAuth(req, res)) return;
+      const found = householdServices.reportPhotoPath(staffPhoto[2], staffPhoto[3]);
+      if (!found || !serveFile(res, found.file)) return json(res, 404, { ok: false });
+      return;
+    }
+  }
+
+  // ---- Cong an xa portal (local review) ----
+  if (req.method === 'POST' && pathname === '/api/cong-an/login') {
+    return loginRole(req, res, { expected: congAnPassword(), cookieName: 'clx_cong_an', role: ROLE_CONG_AN });
+  }
+  if (req.method === 'POST' && pathname === '/api/cong-an/logout') {
+    return clearSessionCookie(req, res, 'clx_cong_an');
+  }
+  if (pathname.startsWith('/api/cong-an/')) {
+    if (!requireRole(req, res, ROLE_CONG_AN, 'clx_cong_an')) return;
+    if (req.method === 'GET' && pathname === '/api/cong-an/session') {
+      return json(res, 200, { ok: true, role: ROLE_CONG_AN });
+    }
+    if (req.method === 'GET' && pathname === '/api/cong-an/live') {
+      const stays = householdServices.staysFor(null);
+      const reports = congAn.withStatus(householdServices.reportsFor(null)).map((row) => ({
+        ...row,
+        photoUrls: row.photos.map((_, index) => `/api/cong-an/report-photo/${row.id}/${index}`),
+      }));
+      return json(res, 200, { ok: true, now: new Date().toISOString(), today: saigonParts().day, stays, reports, statuses: congAn.STATUSES });
+    }
+    const caPhoto = pathname.match(/^\/api\/cong-an\/report-photo\/([a-z0-9-]+)\/(\d+)$/);
+    if (req.method === 'GET' && caPhoto) {
+      const found = householdServices.reportPhotoPath(caPhoto[1], caPhoto[2]);
+      if (!found || !serveFile(res, found.file)) return json(res, 404, { ok: false });
+      return;
+    }
+    const caStatus = pathname.match(/^\/api\/cong-an\/reports\/([a-z0-9-]+)\/status$/);
+    if (req.method === 'POST' && caStatus) {
+      const exists = householdServices.reportsFor(null).some((row) => row.id === caStatus[1]);
+      if (!exists) return json(res, 404, { ok: false, error: 'not-found' });
+      let body = {};
+      try { body = JSON.parse((await readBody(req, 4096)).toString('utf8')) || {}; } catch (_) { body = {}; }
+      const saved = congAn.setStatus(caStatus[1], String(body.status || ''));
+      if (saved.error) return json(res, 400, { ok: false, error: saved.error });
+      return json(res, 200, { ok: true, id: caStatus[1], status: saved.status });
+    }
+    if (req.method === 'GET' && (pathname === '/api/cong-an/report' || pathname === '/api/cong-an/export.xlsx' || pathname === '/api/cong-an/export.pdf')) {
+      const period = periodFromRequest(url);
+      if (period.error) return json(res, 400, { ok: false, error: period.error });
+      const inPeriod = (row) => { const d = dayOf(row.submittedAt); return d >= period.from && d <= period.to; };
+      const stays = householdServices.staysFor(null).filter(inPeriod);
+      const reports = congAn.withStatus(householdServices.reportsFor(null).filter(inPeriod)).map((row) => ({
+        ...row,
+        photoUrls: row.photos.map((_, index) => `/api/cong-an/report-photo/${row.id}/${index}`),
+      }));
+      if (pathname === '/api/cong-an/report') {
+        return json(res, 200, { ok: true, period, query: periodQuery(period), counts: congAn.counts(stays, reports), stays, reports });
+      }
+      const whenLabel = (iso) => { const t = submittedLabel(iso).split(' '); return `${t[1]} ${dmyText(t[0])}`; };
+      if (pathname.endsWith('.xlsx')) {
+        const buffer = Buffer.from(await congAn.buildExcel({ period, stays, reports, whenLabel, logo: LOGO }));
+        return send(res, 200, buffer, {
+          'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+          'content-disposition': `attachment; filename="cong-an-xa-${period.file}.xlsx"`,
+        });
+      }
+      const buffer = await congAn.buildPdf({
+        period, stays, reports, whenLabel, logo: LOGO, fontRegular: FONT, fontSemi: FONT_SEMI,
+        photoPath: (id, index) => { const f = householdServices.reportPhotoPath(id, index); return f ? f.file : null; },
+      });
+      return send(res, 200, buffer, {
+        'content-type': 'application/pdf',
+        'content-disposition': `attachment; filename="cong-an-xa-${period.file}.pdf"`,
+      });
+    }
+    return json(res, 404, { ok: false, error: 'not-found' });
   }
 
   if (req.method === 'POST' && pathname === '/api/admin/login') {
@@ -2000,13 +2238,13 @@ async function handle(req, res) {
       const period = periodFromRequest(url);
       if (period.error) return json(res, 400, { ok: false, error: period.error });
       if (pathname.endsWith('.xlsx')) {
-        const buffer = Buffer.from(await buildExcel(period, { real: true }));
+        const buffer = await bpReports.addExcel(Buffer.from(await buildExcel(period, { real: true })), period);
         return send(res, 200, buffer, {
           'content-type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
           'content-disposition': `attachment; filename="bien-phong-${period.file}.xlsx"`,
         });
       }
-      const buffer = await buildPdf(period, { real: true });
+      const buffer = await buildPdf(period, { real: true, householdReports: true });
       return send(res, 200, buffer, {
         'content-type': 'application/pdf',
         'content-disposition': `attachment; filename="bien-phong-${period.file}.pdf"`,
@@ -2138,6 +2376,15 @@ async function handle(req, res) {
     return json(res, 404, { ok: false });
   }
 
+  if (pathname === '/cong-an' || pathname === '/cong-an/') {
+    return serveFile(res, path.join(CONG_AN, 'index.html')) || json(res, 404, { ok: false });
+  }
+  if (pathname.startsWith('/cong-an/')) {
+    const file = safeFile(CONG_AN, pathname.slice('/cong-an/'.length));
+    if (serveFile(res, file)) return;
+    return json(res, 404, { ok: false });
+  }
+
   if (pathname === '/admin' || pathname === '/admin/') {
     return serveFile(res, path.join(ADMIN, 'index.html')) || json(res, 404, { ok: false });
   }
@@ -2178,4 +2425,5 @@ http
     console.log(`Management app http://${HOST}:${PORT}/manage/`);
     console.log(`Bien phong report http://${HOST}:${PORT}/bien-phong/`);
     console.log(`Admin VDTI http://${HOST}:${PORT}/admin/`);
+    console.log(`Cong an xa http://${HOST}:${PORT}/cong-an/`);
   });

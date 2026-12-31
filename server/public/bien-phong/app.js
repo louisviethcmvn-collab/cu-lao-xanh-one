@@ -426,6 +426,7 @@ async function loadPeriod() {
   renderStats(data);
   const forecastResponse = await api(`/api/bien-phong/forecast?${query}`);
   renderForecast(await forecastResponse.json());
+  if (window.bpHouseholdLive) window.bpHouseholdLive.loadPeriodReports();
   document.getElementById('excel').href = `/api/bien-phong/export.xlsx?${query}`;
   document.getElementById('pdf').href = `/api/bien-phong/export.pdf?${query}`;
 }
@@ -465,7 +466,7 @@ document.getElementById('login-form').addEventListener('submit', async (event) =
     method: 'POST',
     credentials: 'same-origin',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ password: passwordInput.value }),
+    body: JSON.stringify({ password: passwordInput.value.trim() }),
   });
   passwordInput.value = '';
   setPasswordVisible(false);
@@ -517,7 +518,7 @@ let scanMode = '';
 let torchOn = false;
 
 function showTab(name) {
-  for (const view of ['home', 'scan', 'report']) {
+  for (const view of ['home', 'scan', 'report', 'household']) {
     document.getElementById(`view-${view}`).classList.toggle('hidden', view !== name);
   }
   document.querySelectorAll('.nav button').forEach((button) => {
@@ -528,6 +529,7 @@ function showTab(name) {
   else stopCheckinCamera();
   if (name === 'home') loadDashboard().catch(() => {});
   if (name === 'report') loadPeriod().catch(() => {});
+  if (name === 'household') loadHouseholdInfo().catch(() => {});
   window.scrollTo(0, 0);
 }
 
@@ -940,3 +942,31 @@ document.getElementById('departure-list').addEventListener('submit', async (even
   await loadPeriod();
   await loadDashboard();
 });
+
+// ---- Household submissions (review): stay declarations and photo reports ----
+function hhEscape(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function hhDay(day) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day || ''));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : hhEscape(day);
+}
+function hhEmpty(box, text) {
+  box.innerHTML = `<p class="small">${text}</p>`;
+}
+async function loadHouseholdInfo() {
+  if (window.bpHouseholdLive) return window.bpHouseholdLive.poll();
+  const staysBox = document.getElementById('household-stays');
+  const staysRes = await api('/api/bien-phong/household-stays');
+  const stays = (await staysRes.json()).rows || [];
+  if (!stays.length) hhEmpty(staysBox, 'Chưa có khai báo lưu trú từ chủ hộ.');
+  else staysBox.innerHTML = stays.map((row) => `<article class="household-item">
+      <strong>${hhEscape(row.fullName)}</strong>
+      <div class="small">Chủ hộ: ${hhEscape(row.householdName)} · ${hhEscape(row.householdId)}${row.householdVillage ? ' · ' + hhEscape(row.householdVillage) : ''}</div>
+      <div>${row.documentType === 'passport' ? 'Hộ chiếu' : 'CCCD'}: ${hhEscape(row.idNumber)}${row.nationality && row.documentType === 'passport' ? ' · ' + hhEscape(row.nationality) : ''}</div>
+      <div>Ngày sinh: ${hhDay(row.dateOfBirth)} · ${hhEscape(row.gender)} · ĐT: ${hhEscape(row.phone)}</div>
+      <div>Lưu trú: ${hhDay(row.arrival)} – ${hhDay(row.departure)} (${hhEscape(row.stayDays)} ngày)${row.relation ? ' · Quan hệ: ' + hhEscape(row.relation) : ''}</div>
+      ${row.note ? `<div>Ghi chú: ${hhEscape(row.note)}</div>` : ''}
+      <div class="small">Gửi lúc ${hhEscape(formatTime(row.submittedAt))}</div>
+    </article>`).join('');
+}

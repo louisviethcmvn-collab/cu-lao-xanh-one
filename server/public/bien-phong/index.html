@@ -22,7 +22,7 @@
         <label class="field">
           Mật khẩu quản lý
           <span class="password-field">
-            <input id="password" type="password" autocomplete="current-password" />
+            <input id="password" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" />
             <button id="password-toggle" class="password-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Hiện mật khẩu">
               <svg class="eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
               <svg class="eye-closed" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M3 3l18 18"/><path d="M10.6 10.6A3 3 0 0 0 12 15a3 3 0 0 0 2.4-1.2"/><path d="M9.9 5.2A11 11 0 0 1 12 5c6.5 0 10 7 10 7a18 18 0 0 1-3.2 3.8"/><path d="M6.1 6.1A18 18 0 0 0 2 12s3.5 7 10 7a11 11 0 0 0 4.2-.8"/></svg>
@@ -199,6 +199,12 @@
                 </select>
               </div>
             </div>
+            <div class="bp-period-tabs">
+              <span class="small">Chọn theo ngày bắt đầu:</span>
+              <button type="button" data-bp-period="day">Ngày</button>
+              <button type="button" data-bp-period="month">Tháng</button>
+              <button type="button" data-bp-period="year">Năm</button>
+            </div>
             <p id="filter-error" class="error" hidden>Khoảng ngày không hợp lệ.</p>
             <div class="reports">
               <div class="stat">
@@ -231,11 +237,35 @@
             </div>
           </article>
 
+          <section id="bp-period-section" class="card stats-block">
+            <h3>Phản ánh hiện trường của chủ hộ</h3>
+            <p class="small">Tính theo thời điểm chủ hộ gửi trong khoảng ngày đã chọn. File Excel và PDF xuất ở trên có kèm các phản ánh này.</p>
+            <div id="bp-period-counts" class="chips"></div>
+            <div id="bp-period-reports" class="household-list"></div>
+          </section>
           <section id="repeat-guests" class="repeat-frame"></section>
           <section id="departure-list"></section>
           <section id="chart" class="card stats-block"></section>
           <section id="stats" class="card stats-block"></section>
           <section id="forecast" class="card stats-block"></section>
+        </section>
+        <section id="view-household" class="page hidden">
+          <div class="main-head">
+            <div>
+              <div class="eyebrow">Chủ hộ trên đảo</div>
+              <h2>Thông tin từ chủ hộ</h2>
+              <div class="small">Khai báo lưu trú và phản ánh hiện trường do chủ hộ gửi</div>
+            </div>
+          </div>
+          <p id="bp-live-text" class="small">Tự cập nhật mỗi 4 giây</p>
+          <section class="card stats-block">
+            <h3>Phản ánh hiện trường</h3>
+            <div id="household-reports" class="household-list"></div>
+          </section>
+          <section class="card stats-block">
+            <h3>Khai báo lưu trú của chủ hộ</h3>
+            <div id="household-stays" class="household-list"></div>
+          </section>
         </section>
       </main>
     </div>
@@ -254,9 +284,14 @@
           <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 16v-3m4 3V9m4 7V6"/></svg>
           Báo cáo
         </button>
+        <button type="button" data-tab="household">
+          <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+          Chủ hộ <span id="bp-tab-count" class="bp-tab-count hidden"></span>
+        </button>
       </nav>
     </footer>
     <script src="/bien-phong/jsQR.js"></script>
     <script src="/bien-phong/app.js"></script>
+    <script src="/bien-phong/household-live.js"></script>
   </body>
 </html>

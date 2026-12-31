@@ -4,3 +4,21 @@ server/data/admin-password.txt
 server/data/photos/*
 server/data/exports/*
 server/data/residents-passwords.json
+
+# Runtime data and local review artifacts must not be committed.
+/server/data/**
+!/server/data/checkins.json
+!/server/data/declarations.json
+/server/data/**/
+**/household-portraits/
+**/household-cards/
+**/household-report-photos/
+server/data/**/password.txt
+*-password.txt
+.env
+.env.*
+*.env
+/samples/
+/verify/
+/shots/
+__pycache__/

@@ -271,3 +271,47 @@ for (const id of ['day', 'from', 'to', 'week', 'month', 'year']) {
 fetch('/api/manage/session', { credentials: 'same-origin' })
   .then((response) => (response.ok ? loadApp() : show(false)))
   .catch(() => show(false));
+
+// ---- Household submissions (review): stay declarations and photo reports ----
+function hhEscape(value) {
+  return String(value == null ? '' : value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function hhDay(day) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(day || ''));
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : hhEscape(day);
+}
+function hhWhen(iso) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return hhEscape(iso);
+  return new Intl.DateTimeFormat('vi-VN', { timeZone: 'Asia/Saigon', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).format(date);
+}
+async function loadHouseholdInfo() {
+  const staysBox = document.getElementById('household-stays');
+  const reportsBox = document.getElementById('household-reports');
+  if (!staysBox || !reportsBox) return;
+  const [staysRes, reportsRes] = await Promise.all([
+    fetch('/api/manage/household-stays', { credentials: 'same-origin' }),
+    fetch('/api/manage/household-reports', { credentials: 'same-origin' }),
+  ]);
+  if (!staysRes.ok || !reportsRes.ok) return;
+  const stays = (await staysRes.json()).rows || [];
+  const reports = (await reportsRes.json()).rows || [];
+  staysBox.innerHTML = stays.length ? stays.map((row) => `<article class="household-item">
+      <strong>${hhEscape(row.fullName)}</strong>
+      <div>Chủ hộ: ${hhEscape(row.householdName)} · ${hhEscape(row.householdId)}${row.householdVillage ? ' · ' + hhEscape(row.householdVillage) : ''}</div>
+      <div>${row.documentType === 'passport' ? 'Hộ chiếu' : 'CCCD'}: ${hhEscape(row.idNumber)} · Ngày sinh: ${hhDay(row.dateOfBirth)} · ${hhEscape(row.gender)} · ĐT: ${hhEscape(row.phone)}</div>
+      <div>Lưu trú: ${hhDay(row.arrival)} – ${hhDay(row.departure)} (${hhEscape(row.stayDays)} ngày)${row.relation ? ' · Quan hệ: ' + hhEscape(row.relation) : ''}</div>
+      ${row.note ? `<div>Ghi chú: ${hhEscape(row.note)}</div>` : ''}
+      <div>Gửi lúc ${hhWhen(row.submittedAt)}</div>
+    </article>`).join('') : '<p>Chưa có khai báo lưu trú từ chủ hộ.</p>';
+  reportsBox.innerHTML = reports.length ? reports.map((row) => `<article class="household-item">
+      <strong>${hhEscape(row.category)}</strong>
+      <div>Chủ hộ: ${hhEscape(row.householdName)} · ${hhEscape(row.householdId)}${row.householdVillage ? ' · ' + hhEscape(row.householdVillage) : ''}</div>
+      ${row.location ? `<div>Địa điểm: ${hhEscape(row.location)}</div>` : ''}
+      ${row.note ? `<div>Nội dung: ${hhEscape(row.note)}</div>` : ''}
+      <div class="household-photos">${(row.photoUrls || []).map((url) => `<a href="${hhEscape(url)}" target="_blank" rel="noopener"><img src="${hhEscape(url)}" alt="Hình ảnh phản ánh" /></a>`).join('')}</div>
+      <div>Gửi lúc ${hhWhen(row.submittedAt)}</div>
+    </article>`).join('') : '<p>Chưa có phản ánh từ chủ hộ.</p>';
+}
+loadHouseholdInfo().catch(() => {});
+document.getElementById('login-form')?.addEventListener('submit', () => setTimeout(() => loadHouseholdInfo().catch(() => {}), 1200));

@@ -38,6 +38,127 @@
 
     <main id="card-view" class="card-view hidden">
       <p id="card-who" class="card-who"></p>
+
+      <nav class="services" aria-label="Dịch vụ chủ hộ">
+        <button type="button" class="service" data-panel="portrait-panel">
+          <span class="service-icon" aria-hidden="true">🖼️</span>
+          <span>Cập nhật hình ảnh</span>
+        </button>
+        <button type="button" class="service" data-panel="stay-panel">
+          <span class="service-icon" aria-hidden="true">🏠</span>
+          <span>Khai báo lưu trú</span>
+        </button>
+        <button type="button" class="service" data-panel="report-panel">
+          <span class="service-icon" aria-hidden="true">📷</span>
+          <span>Phản ánh qua hình ảnh</span>
+        </button>
+      </nav>
+
+      <section id="portrait-panel" class="panel hidden">
+        <div class="panel-head">
+          <h2>Cập nhật hình ảnh</h2>
+          <button type="button" class="close-panel" data-close>Đóng</button>
+        </div>
+        <p class="hint">Chọn ảnh chân dung để thay hình trên mặt trước thẻ của chính hộ mình. Thông tin in trên thẻ và mã QR giữ nguyên.</p>
+        <form id="portrait-form">
+          <label class="field">Ảnh chân dung
+            <input id="portrait-file" type="file" accept="image/jpeg,image/png,image/webp" />
+          </label>
+          <img id="portrait-preview" class="preview hidden" alt="Ảnh đã chọn" />
+          <button type="submit">Cập nhật ảnh lên thẻ</button>
+          <p id="portrait-status" class="status" hidden></p>
+        </form>
+      </section>
+
+      <section id="stay-panel" class="panel hidden">
+        <div class="panel-head">
+          <h2>Khai báo lưu trú</h2>
+          <button type="button" class="close-panel" data-close>Đóng</button>
+        </div>
+        <p class="hint">Khai báo người thân, người quen lưu trú tại hộ của mình để gửi biên phòng.</p>
+        <form id="stay-form">
+          <label class="field">Họ và tên người lưu trú
+            <input id="stay-name" autocomplete="off" />
+          </label>
+          <label class="field">Loại giấy tờ
+            <select id="stay-doc">
+              <option value="cccd">Căn cước công dân</option>
+              <option value="passport">Hộ chiếu</option>
+            </select>
+          </label>
+          <label class="field"><span id="stay-id-label">Số CCCD (12 số)</span>
+            <input id="stay-id" inputmode="numeric" autocomplete="off" />
+          </label>
+          <label class="field" id="stay-nationality-field" hidden>Quốc tịch
+            <input id="stay-nationality" autocomplete="off" />
+          </label>
+          <div class="two">
+            <label class="field">Ngày sinh
+              <input id="stay-birth" type="date" />
+            </label>
+            <label class="field">Giới tính
+              <select id="stay-gender">
+                <option value="">Chọn</option>
+                <option>Nam</option>
+                <option>Nữ</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">Số điện thoại
+            <input id="stay-phone" type="tel" autocomplete="off" />
+          </label>
+          <label class="field">Quan hệ với chủ hộ (không bắt buộc)
+            <input id="stay-relation" placeholder="Ví dụ: con, cháu, bạn" autocomplete="off" />
+          </label>
+          <div class="two">
+            <label class="field">Ngày đến
+              <input id="stay-arrival" type="date" />
+            </label>
+            <label class="field">Ngày đi
+              <input id="stay-departure" type="date" />
+            </label>
+          </div>
+          <label class="field">Ghi chú (không bắt buộc)
+            <textarea id="stay-note" rows="2"></textarea>
+          </label>
+          <button type="submit">Gửi khai báo lưu trú</button>
+          <p id="stay-status" class="status" hidden></p>
+        </form>
+        <h3>Khai báo lưu trú đã gửi</h3>
+        <div id="stay-list" class="list"><p class="hint">Chưa có khai báo.</p></div>
+      </section>
+
+      <section id="report-panel" class="panel hidden">
+        <div class="panel-head">
+          <h2>Phản ánh qua hình ảnh</h2>
+          <button type="button" class="close-panel" data-close>Đóng</button>
+        </div>
+        <p class="hint">Gửi hình ảnh phản ánh hiện trường tới Công an xã, ví dụ tai nạn, trộm cắp, vệ sinh.</p>
+        <form id="report-form">
+          <fieldset class="cats">
+            <legend>Loại phản ánh</legend>
+            <label><input type="radio" name="report-category" value="Tai nạn" /> Tai nạn</label>
+            <label><input type="radio" name="report-category" value="Trộm cắp" /> Trộm cắp</label>
+            <label><input type="radio" name="report-category" value="Vệ sinh" /> Vệ sinh</label>
+            <label><input type="radio" name="report-category" value="Khác" /> Khác</label>
+          </fieldset>
+          <label class="field">Hình ảnh (ít nhất 1, tối đa 3)
+            <input id="report-files" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+          </label>
+          <div id="report-preview" class="thumbs"></div>
+          <label class="field">Địa điểm (không bắt buộc)
+            <input id="report-location" autocomplete="off" />
+          </label>
+          <label class="field">Nội dung (không bắt buộc)
+            <textarea id="report-note" rows="3"></textarea>
+          </label>
+          <button type="submit">Gửi phản ánh</button>
+          <p id="report-status" class="status" hidden></p>
+        </form>
+        <h3>Phản ánh đã gửi</h3>
+        <div id="report-list" class="list"><p class="hint">Chưa có phản ánh.</p></div>
+      </section>
+
       <figure class="card-side">
         <figcaption>Mặt trước</figcaption>
         <img id="card-front" alt="Mặt trước thẻ chủ hộ" />

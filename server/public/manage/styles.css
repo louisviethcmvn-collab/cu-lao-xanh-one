@@ -105,3 +105,10 @@ article h2 { margin: 0 0 6px; font-size: 16px; }
 .sample { color: #f0d48a; font-size: 12px; font-weight: 600; }
 :root[data-theme='light'] .sample { color: #8a5a00; }
 :root[data-theme='light'] .error { color: #9b2c2c; }
+
+.household-info h2 { margin: 0 0 6px; }
+.household-info h3 { margin: 8px 0 4px; }
+.household-list { display: grid; gap: 10px; }
+.household-item { border: 1px solid var(--line, #d5e3e1); border-radius: 12px; padding: 10px 12px; display: grid; gap: 3px; }
+.household-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.household-photos img { width: 140px; height: 140px; object-fit: cover; border-radius: 10px; }

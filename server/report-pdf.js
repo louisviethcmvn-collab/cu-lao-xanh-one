@@ -585,6 +585,10 @@ function buildStyledPdf(input) {
     });
     state.y = CONTENT_BOTTOM;
 
+    if (Array.isArray(input.householdReports)) {
+      require('./bien-phong-reports').drawPdf(input.householdReports, { doc, state, font, ensure, heading, paragraph, body, strong, LEFT, RIGHT, CONTENT_TOP, NAVY, INK });
+    }
+
     const range = doc.bufferedPageRange();
     for (let index = 0; index < range.count; index += 1) {
       doc.switchToPage(range.start + index);
