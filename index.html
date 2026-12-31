@@ -50,6 +50,42 @@
       background-size: cover;
       background-repeat: no-repeat;
     }
+    html.clx-ios-viewport {
+      width: 100%;
+      height: var(--clx-viewport-height, 100%);
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
+    html.clx-ios-viewport body {
+      width: 100%;
+      height: var(--clx-viewport-height, 100%) !important;
+      top: 0 !important;
+      bottom: auto !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      overflow: hidden;
+    }
+    html.clx-ios-standalone body {
+      position: absolute !important;
+      left: 0 !important;
+      right: 0 !important;
+    }
+    html.clx-ios-viewport body > flutter-view {
+      position: absolute !important;
+      top: 0 !important;
+      left: 0 !important;
+      bottom: auto !important;
+      height: var(--clx-viewport-height, 100%) !important;
+    }
+    html.clx-ios-viewport #clx-welcome {
+      height: var(--clx-viewport-height, 100%);
+      bottom: auto;
+    }
+    html.clx-flutter-ready,
+    html.clx-flutter-ready body {
+      background-color: var(--clx-nav-background, #142430);
+      background-image: none;
+    }
     #clx-welcome {
       position: fixed;
       inset: 0;
@@ -261,6 +297,173 @@
         var welcome = document.getElementById('clx-welcome');
         if (welcome) welcome.remove();
       });
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var ua = navigator.userAgent || '';
+      var ios = /iPhone|iPad|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      if (!ios || !window.visualViewport) return;
+
+      var vv = window.visualViewport;
+      var clientDesc = Object.getOwnPropertyDescriptor(Element.prototype, 'clientHeight');
+      var visualDesc = Object.getOwnPropertyDescriptor(window.VisualViewport ? VisualViewport.prototype : Object.getPrototypeOf(vv), 'height');
+      if (!clientDesc || !clientDesc.get || !visualDesc || !visualDesc.get) return;
+
+      function rawDoc() { return clientDesc.get.call(root); }
+      function rawVisual() { return visualDesc.get.call(vv); }
+      function media(q) { return !!(window.matchMedia && window.matchMedia(q).matches); }
+      function standalone() {
+        return navigator.standalone === true ||
+          media('(display-mode: standalone)') || media('(display-mode: fullscreen)');
+      }
+      function editing() {
+        var e = document.activeElement;
+        while (e && e.shadowRoot && e.shadowRoot.activeElement) e = e.shadowRoot.activeElement;
+        return !!e && (e.tagName === 'INPUT' || e.tagName === 'TEXTAREA' ||
+          e.isContentEditable || e.tagName === 'FLT-TEXT-EDITING-HOST');
+      }
+
+      var safe = document.createElement('div');
+      safe.id = 'clx-viewport-probe';
+      safe.setAttribute('aria-hidden', 'true');
+      safe.style.cssText = 'position:fixed;left:0;top:0;width:0;height:0;visibility:hidden;pointer-events:none;';
+      root.appendChild(safe);
+
+      var dynamic = document.createElement('div');
+      dynamic.setAttribute('aria-hidden', 'true');
+      dynamic.style.cssText = 'position:absolute;left:0;top:0;width:0;height:100%;visibility:hidden;pointer-events:none;';
+      if (window.CSS && CSS.supports('height', '100dvh')) dynamic.style.height = '100dvh';
+      root.appendChild(dynamic);
+
+      var current = 0;
+      var layout = 0;
+      var pending = false;
+
+      function calculate() {
+        var doc = rawDoc();
+        var visual = rawVisual();
+        var scale = vv.scale || 1;
+        var zoomed = Math.abs(scale - 1) > 0.01;
+        var dyn = dynamic.getBoundingClientRect().height;
+        var height = doc || window.innerHeight;
+
+        if (standalone() && window.self === window.top) {
+          var portrait = media('(orientation: portrait)');
+          var sw = window.screen.width;
+          var sh = window.screen.height;
+          var full = portrait ? Math.max(sw, sh) : Math.min(sw, sh);
+          safe.style.paddingTop = 'env(safe-area-inset-top, 0px)';
+          var top = parseFloat(window.getComputedStyle(safe).paddingTop) || 0;
+          var base = Math.max(doc, zoomed ? 0 : visual);
+          var missing = full - base;
+
+          // iOS home-screen apps can report a viewport shorter than the screen
+          // by the height of the status bar. Keep the full screen height while
+          // the keyboard is open; Flutter receives the keyboard as an inset.
+          if (Math.abs(root.clientWidth - (portrait ? Math.min(sw, sh) : Math.max(sw, sh))) <= 2 &&
+              missing >= -2 && (missing <= Math.max(top, 80) + 2 || editing())) {
+            height = full;
+          } else {
+            height = base;
+          }
+          layout = height;
+          current = editing() && !zoomed && visual < height ? visual : height;
+          return;
+        }
+
+        if (zoomed) {
+          layout = layout || doc;
+          current = current || doc;
+          return;
+        }
+
+        // Browser tabs and embedded browsers follow the visible area, not the
+        // larger layout viewport behind Safari's toolbar.
+        if (editing() && visual > 0 && Math.max(doc, dyn) - visual > 1) {
+          layout = Math.max(doc, visual);
+          current = visual;
+          return;
+        }
+        height = visual > 0 ? visual : (dyn || doc);
+        layout = Math.round(height);
+        current = visual > 0 ? visual : layout;
+      }
+
+      try {
+        Object.defineProperty(root, 'clientHeight', {
+          configurable: true,
+          get: function () { return layout || rawDoc(); }
+        });
+        Object.defineProperty(vv, 'height', {
+          configurable: true,
+          get: function () { return current || rawVisual(); }
+        });
+      } catch (error) {
+        try { delete root.clientHeight; } catch (_) {}
+        try { delete vv.height; } catch (_) {}
+        return;
+      }
+
+      root.classList.add('clx-ios-viewport');
+
+      function sync() {
+        pending = false;
+        var before = layout + ':' + current;
+        calculate();
+        root.style.setProperty('--clx-viewport-height', layout + 'px');
+        root.classList.toggle('clx-ios-standalone', standalone());
+        var changed = before !== layout + ':' + current;
+        if (changed) vv.dispatchEvent(new Event('resize'));
+      }
+      function schedule() {
+        if (pending) return;
+        pending = true;
+        window.requestAnimationFrame(sync);
+      }
+
+      calculate();
+      root.style.setProperty('--clx-viewport-height', layout + 'px');
+      root.classList.toggle('clx-ios-standalone', standalone());
+
+      window.addEventListener('resize', schedule);
+      vv.addEventListener('resize', function (event) {
+        if (event.isTrusted) schedule();
+      });
+      vv.addEventListener('scroll', schedule);
+      window.addEventListener('orientationchange', function () {
+        schedule();
+        setTimeout(sync, 150);
+        setTimeout(sync, 500);
+      });
+      window.addEventListener('pageshow', function () { sync(); setTimeout(sync, 150); });
+      window.addEventListener('focusout', function () { setTimeout(sync, 100); });
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) sync();
+      });
+      window.addEventListener('flutter-first-frame', function () {
+        sync();
+        vv.dispatchEvent(new Event('resize'));
+      });
+
+      // Safe-area values can change without a resize event on iOS.
+      var lastSafe = '';
+      setInterval(function () {
+        if (document.hidden) return;
+        safe.style.paddingTop = 'env(safe-area-inset-top, 0px)';
+        safe.style.paddingBottom = 'env(safe-area-inset-bottom, 0px)';
+        var s = window.getComputedStyle(safe);
+        var value = s.paddingTop + ':' + s.paddingBottom;
+        var before = layout + ':' + current;
+        calculate();
+        if (before !== layout + ':' + current || (lastSafe && lastSafe !== value)) {
+          root.style.setProperty('--clx-viewport-height', layout + 'px');
+          vv.dispatchEvent(new Event('resize'));
+        }
+        lastSafe = value;
+      }, 1000);
     })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
